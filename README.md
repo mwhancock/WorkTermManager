@@ -23,12 +23,6 @@ co-op work-term tracking system.
 | `sql/Queries.sql` | answers to the query exercises |
 | `sql/queryIdeas.md` | the exercise list: filters, joins, aggregates, subqueries, updates |
 
-## Notes
-
-- The tables are created in dependency order; `Student`, `Employers` and
-  `CoopCoordinators` must exist before `Positions`, `Applications` and
-  `WorkTerms`.
-
 ## Repository structure
 
 ```
@@ -47,3 +41,9 @@ co-op work-term tracking system.
     ├── Queries.sql
     └── queryIdeas.md
 ```
+
+## Notes
+
+- The tables are created in dependency order; `Student`, `Employers` and
+  `CoopCoordinators` must exist before `Positions`, `Applications` and
+  `WorkTerms`.
