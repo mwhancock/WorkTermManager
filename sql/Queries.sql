@@ -1,8 +1,25 @@
 -- Find all students with a GPA above 3.7 that are currently looking for a work term.
-SELECT * FROM Students
+SELECT * FROM Students s
 WHERE gpa > 3.7;
 
 -- List all currently open positions with a salary greater than or equal to $50,000, ordered from highest to lowest
-SELECT * FROM Positions
+SELECT * FROM Positions p
 WHERE salary >= 50000
-ORDER BY salary DESC
+ORDER BY salary DESC;
+
+-- Filter employers to those in the "Aerospace Engineering" or "Heavy Manufacturing" sectors.
+SELECT * FROM Employers e
+WHERE industrySector = 'Aerospace Engineering' OR industrySector = 'Heavy Manufacturing';
+
+-- Return all applications where the interview status is 'Scheduled' or 'Pending'
+SELECT * FROM Applications a
+WHERE interviewStatus = 'Scheduled' OR interviewStatus = 'Pending';
+
+--  View showing the student's name, the employer's organization name, the application date, and the application status
+CREATE VIEW StatusView AS
+SELECT s.name, e.orgName, a.applicationDate, a.applicationStatus
+FROM Applications a 
+JOIN Students s  ON a.studentID = s.studentID
+JOIN Employers e  ON a.employerID = e.employerID;
+SELECT * FROM StatusView;
+
