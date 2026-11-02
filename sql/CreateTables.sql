@@ -1,4 +1,4 @@
-CREATE TABLE Student (
+CREATE TABLE Students (
     studentID INT PRIMARY KEY,
     name VARCHAR(32),
     program VARCHAR(32),
@@ -43,7 +43,7 @@ CREATE TABLE Applications (
     applicationDate DATE,
     applicationStatus ENUM('Pending', 'Accepted', 'Rejected') NOT NULL,
     interviewStatus ENUM('Pending', 'Scheduled', 'Completed') NOT NULL,
-    CONSTRAINT fk_applications_student FOREIGN KEY (studentID) REFERENCES Student(studentID) ON DELETE CASCADE,
+    CONSTRAINT fk_applications_student FOREIGN KEY (studentID) REFERENCES Students(studentID) ON DELETE CASCADE,
     CONSTRAINT fk_applications_employer FOREIGN KEY (employerID) REFERENCES Employers(employerID) ON DELETE CASCADE
 );
 
@@ -55,6 +55,6 @@ CREATE TABLE WorkTerms (
     endDate DATE,
     completionStatus ENUM('Incomplete', 'Active', 'Complete') NOT NULL,
     evaluationStatus ENUM('Pending', 'Evaluated') NOT NULL,
-    CONSTRAINT fk_workterms_student FOREIGN KEY (studentID) REFERENCES Student(studentID) ON DELETE CASCADE,
+    CONSTRAINT fk_workterms_student FOREIGN KEY (studentID) REFERENCES Students(studentID) ON DELETE CASCADE,
     CONSTRAINT fk_workterms_position FOREIGN KEY (positionID) REFERENCES Positions(positionID) ON DELETE CASCADE
 );
