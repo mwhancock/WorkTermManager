@@ -7,12 +7,12 @@ co-op work-term tracking system.
 
 | Table | Holds | References |
 |---|---|---|
-| `Student` | students and their work-term status | — |
+| `Students` | students and their work-term status | — |
 | `Employers` | co-op employers | — |
 | `CoopCoordinators` | co-op office staff | — |
 | `Positions` | job postings | `Employers` |
-| `Applications` | student applications | `Student`, `Employers` |
-| `WorkTerms` | placements | `Student`, `Positions` |
+| `Applications` | student applications | `Students`, `Employers` |
+| `WorkTerms` | placements | `Students`, `Positions` |
 
 ## SQL scripts
 
@@ -44,6 +44,6 @@ co-op work-term tracking system.
 
 ## Notes
 
-- The tables are created in dependency order; `Student`, `Employers` and
+- The tables are created in dependency order; `Students`, `Employers` and
   `CoopCoordinators` must exist before `Positions`, `Applications` and
   `WorkTerms`.
