@@ -1,0 +1,11 @@
+# OS and editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# DBeaver's on-save backups
+*.bak
+
+# Scratch output
+*.tmp
