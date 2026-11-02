@@ -33,5 +33,6 @@ work-term tracking system.
 │   ├── relationalDiagram.md
 │   └── relationalDiagram.pdf
 └── sql
-    └── CreateTables.sql
+    ├── CreateTables.sql
+    └── PopulateTables.sql
 ```
