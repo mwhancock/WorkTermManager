@@ -26,7 +26,7 @@ work-term tracking system.
 .
 ├── .gitignore
 ├── README.md
-├── databases
+├── deliverables
 │   ├── CP3520ERDiagram.drawio
 │   ├── CP3520ERDiagram.drawio.png
 │   ├── CP3520ERDiagram.png
