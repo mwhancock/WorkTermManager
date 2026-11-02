@@ -1,0 +1,37 @@
+# CP3520 Term Project — Co-op Tracker
+
+Schema and diagrams for the CP3520 database term project: a co-op
+work-term tracking system.
+
+## Schema
+
+| Table | Holds | References |
+|---|---|---|
+| `Student` | students and their work-term status | — |
+| `Employers` | co-op employers | — |
+| `CoopCoordinators` | co-op office staff | — |
+| `Positions` | job postings | `Employers` |
+| `Applications` | student applications | `Student`, `Employers` |
+| `WorkTerms` | placements | `Student`, `Positions` |
+
+## Notes
+
+- The tables are created in dependency order; `Student`, `Employers` and
+  `CoopCoordinators` must exist before `Positions`, `Applications` and
+  `WorkTerms`.
+
+## Repository structure
+
+```
+.
+├── .gitignore
+├── README.md
+├── databases
+│   ├── CP3520ERDiagram.drawio
+│   ├── CP3520ERDiagram.drawio.png
+│   ├── CP3520ERDiagram.png
+│   ├── relationalDiagram.md
+│   └── relationalDiagram.pdf
+└── sql
+    └── CreateTables.sql
+```
