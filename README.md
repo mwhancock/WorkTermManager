@@ -1,7 +1,7 @@
 # CP3520 Term Project — Co-op Tracker
 
-Schema and diagrams for the CP3520 database term project: a co-op
-work-term tracking system.
+Schema, seed data and queries for the CP3520 database term project: a
+co-op work-term tracking system.
 
 ## Schema
 
@@ -13,6 +13,15 @@ work-term tracking system.
 | `Positions` | job postings | `Employers` |
 | `Applications` | student applications | `Student`, `Employers` |
 | `WorkTerms` | placements | `Student`, `Positions` |
+
+## SQL scripts
+
+| File | Contents |
+|---|---|
+| `sql/CreateTables.sql` | DDL for the six tables, in dependency order |
+| `sql/PopulateTables.sql` | seed rows for every table |
+| `sql/Queries.sql` | answers to the query exercises |
+| `sql/queryIdeas.md` | the exercise list: filters, joins, aggregates, subqueries, updates |
 
 ## Notes
 
@@ -34,5 +43,7 @@ work-term tracking system.
 │   └── relationalDiagram.pdf
 └── sql
     ├── CreateTables.sql
-    └── PopulateTables.sql
+    ├── PopulateTables.sql
+    ├── Queries.sql
+    └── queryIdeas.md
 ```
