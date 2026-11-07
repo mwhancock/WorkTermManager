@@ -49,3 +49,10 @@ CREATE VIEW Listings AS
 SELECT employers.orgName, positions.jobTitle, positions.location
 FROM positions JOIN employers ON positions.employerID = employers.employerID;
 SELECT * FROM Listings;
+
+-- View showing total number of open position slots available for each employer organization.
+CREATE VIEW OpenPositions AS
+SELECT employers.orgName, COUNT(positions.numOfOpenings) AS totalOpenings
+FROM positions JOIN employers ON positions.employerID = employers.employerID
+GROUP BY employers.employerID, employers.orgName;
+SELECT * FROM OpenPositions;
