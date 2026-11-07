@@ -30,3 +30,10 @@ FROM students JOIN workterms ON students.studentID = workterms.studentID
 JOIN positions ON workterms.positionID = positions.positionID
 JOIN employers ON positions.employerID = employers.employerID;
 SELECT * FROM ActiveWorkterm;
+
+-- View showing every student and the titles of the positions they have applied for, including students who haven't applied anywhere yet.
+CREATE VIEW JobApplications AS
+SELECT students.name, positions.jobTitle
+FROM students LEFT JOIN applications ON students.studentID = applications.studentID
+LEFT JOIN positions ON applications.employerID = positions.employerID;
+SELECT * FROM JobApplications;
