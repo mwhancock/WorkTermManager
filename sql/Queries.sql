@@ -23,3 +23,10 @@ JOIN Students s  ON a.studentID = s.studentID
 JOIN Employers e  ON a.employerID = e.employerID;
 SELECT * FROM StatusView;
 
+-- View showing all active work terms, displaying the student's name, job title, employer's organization name, start date, and end date.
+CREATE VIEW ActiveWorkterm AS
+SELECT students.name, positions.jobTitle, employers.orgName, workterms.startDate, workterms.endDate
+FROM students JOIN workterms ON students.studentID = workterms.studentID
+JOIN positions ON workterms.positionID = positions.positionID
+JOIN employers ON positions.employerID = employers.employerID;
+SELECT * FROM ActiveWorkterm;
