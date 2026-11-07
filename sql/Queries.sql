@@ -38,6 +38,12 @@ FROM students LEFT JOIN applications ON students.studentID = applications.studen
 LEFT JOIN positions ON applications.employerID = positions.employerID;
 SELECT * FROM JobApplications;
 
+-- View showing the average GPA for students grouped by their academic program.
+CREATE VIEW AverageGPA AS
+SELECT program, ROUND(AVG(GPA), 3) AS avgGPA
+FROM students GROUP BY program;
+SELECT * FROM AverageGPA;
+
 -- View showing all employer organization names alongside the job titles and locations of the positions they are offering.
 CREATE VIEW Listings AS
 SELECT employers.orgName, positions.jobTitle, positions.location
