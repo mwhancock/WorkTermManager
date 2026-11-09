@@ -8,7 +8,11 @@
 
 
 -- View a personal dashboard of all submitted applications, showing the application status (Pending, Accepted, Rejected) and the current interview status (Pending, Scheduled, Completed)
-
+SELECT s.name, e.orgName, a.applicationDate, a.applicationStatus
+FROM Applications a
+JOIN Students s  ON a.studentID = s.studentID
+JOIN Employers e  ON a.employerID = e.employerID
+WHERE name = "Luke Skywalker"; -- insert name of user
 
 -- Display the student's own academic and co-op details, including their program, year of study, GPA, and current overall work term status (In Progress, Completed, or Required)
 
@@ -63,4 +67,3 @@
 
 
 -- Summarize work-term completion statistics to track how many work terms successfully reached a 'Complete' status and received final evaluations
-
