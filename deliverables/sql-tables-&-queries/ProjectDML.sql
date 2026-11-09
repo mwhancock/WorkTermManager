@@ -87,6 +87,7 @@ SELECT * FROM SummaryReport sr
 WHERE sr.orgName = "Incom Corporation";
 
 
+-- Returns a comprehensive list of all job positions combined with their parent employer's information, showing position attributes alongside organizational contacts
 CREATE VIEW PositionsDetailed AS
 SELECT p.positionID, p.employerID, p.jobTitle, e.orgName, e.industrySector, e.contactInfo, e.contactPerson, p.semesterOffered, p.location, p.salary, p.numOfOpenings
 FROM Positions p
@@ -151,7 +152,14 @@ GROUP BY workTermStatus, industrySector;
 SELECT industrySector, employerCount
 FROM EmployerPartnershipSummary
 WHERE workTermStatus = 'Current';
+
 -- Retrieve calculated metrics showing the proportion of students successfully placed in work terms versus those still looking
+CREATE VIEW PlacementMetrics AS
+SELECT workTermStatus, COUNT(*) AS studentCount
+FROM Students
+GROUP BY workTermStatus;
+
+SELECT * FROM PlacementMetrics;
 
 -- Retrieve an aggregated count of positions offered broken down by each academic semester
 
