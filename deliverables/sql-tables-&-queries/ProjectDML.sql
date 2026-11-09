@@ -41,7 +41,7 @@ SELECT * FROM MyDetails;
 
 -- Retrieve the employer's organization details, including organization name, industry sector, contact person, and contact information
 CREATE VIEW OrgDetails AS
-SELECT e.orgName, e.industrySector, e.contactPerson, e.contactInfo, 
+SELECT e.orgName, e.industrySector, e.contactPerson, e.contactInfo
 FROM Employers e;
 
 SELECT * FROM OrgDetails od
