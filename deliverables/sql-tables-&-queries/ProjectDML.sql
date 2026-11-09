@@ -55,7 +55,14 @@ FROM Positions p JOIN Employers e ON p.employerID = e.employerID;
 
 -- Four should be related to coordinator-facing functional requirements
 -- (approving/rejecting position postings, maintaining records, tracking student work-term requirements and completion, etc.)
+CREATE VIEW PosisitionsDetailed AS
+SELECT p.positionID, p.employerID, p.jobTitle, e.orgName, e.industrySector, e.contactInfo, e.contactPerson,
+    p.semesterOffered, p.location, p.salary, p.numOfOpenings
+FROM Positions p JOIN Employers e ON p.employerID = e.employerID;
 
+SELECT * FROM PositionsDetailed;
+
+DELETE FROM Positions WHERE positionID = 1; -- rejected Position ID
 -- View showing all active work terms, displaying the student's name, job title, employer's organization name, start date, and end date.
 CREATE VIEW ActiveWorkterm AS
 SELECT Students.name, Positions.jobTitle, Employers.orgName, WorkTerms.startDate, WorkTerms.endDate
