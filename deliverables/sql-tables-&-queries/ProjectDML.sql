@@ -13,11 +13,6 @@
 -- Display the student's own academic and co-op details, including their program, year of study, GPA, and current overall work term status (In Progress, Completed, or Required)
 
 
--- List all currently open positions with a salary greater than or equal to $50,000, ordered from highest to lowest
-SELECT * FROM Positions p
-WHERE salary >= 50000
-ORDER BY salary DESC;
-
 -- Four should be related to employer-facing functional requirements
 -- (creating/updating organization profile, submitting new position advertisements, reviewing applicants,
 -- identifying successful hires, etc.)
