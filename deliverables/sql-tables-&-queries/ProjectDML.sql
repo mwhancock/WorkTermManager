@@ -39,9 +39,15 @@ SELECT * FROM MyDetails;
 -- identifying successful hires, etc.)
 
 -- Retrieve the employer's organization details, including organization name, industry sector, contact person, and contact information
+CREATE VIEW OrgDetails AS
+SELECT e.orgName, e.industrySector, e.contactPerson, e.contactInfo
+FROM Employers e;
+SELECT * FROM OrgDetails;
 
--- Retrieve a list of the employer's previously posted positions to view their historical details, active status, and listed requirements
-
+-- Retrieve a complete list of all positions posted by the organization, displaying their job titles, offered semesters, and current operational statuses (Open, Filled, or Cancelled) to review their active offerings
+CREATE VIEW OrgPositions AS
+SELECT p.jobTitle, p.semesterOffered, p.positionStatus
+FROM Positions p JOIN Employers e ON p.employerID = e.employerID;
 -- Retrieve a list of all students who have applied to the employer's specific positions, showing applicant names, academic programs, GPAs, and application dates
 
 -- Retrieve a summary report of past hiring decisions and application statuses associated with the employer's postings to review historical placement success
@@ -52,17 +58,17 @@ SELECT * FROM MyDetails;
 
 -- View showing all active work terms, displaying the student's name, job title, employer's organization name, start date, and end date.
 CREATE VIEW ActiveWorkterm AS
-SELECT students.name, positions.jobTitle, employers.orgName, workterms.startDate, workterms.endDate
-FROM students JOIN workterms ON students.studentID = workterms.studentID
-JOIN positions ON workterms.positionID = positions.positionID
-JOIN employers ON positions.employerID = employers.employerID;
+SELECT Students.name, Positions.jobTitle, Employers.orgName, WorkTerms.startDate, WorkTerms.endDate
+FROM Students JOIN WorkTerms ON Students.studentID = WorkTerms.studentID
+JOIN Positions ON WorkTerms.positionID = Positions.positionID
+JOIN Employers ON Positions.employerID = Employers.employerID;
 SELECT * FROM ActiveWorkterm;
 
 -- View showing every student and the titles of the positions they have applied for, including students who haven't applied anywhere yet.
 CREATE VIEW JobApplications AS
-SELECT students.name, positions.jobTitle
-FROM students LEFT JOIN applications ON students.studentID = applications.studentID
-LEFT JOIN positions ON applications.employerID = positions.employerID;
+SELECT Students.name, Positions.jobTitle
+FROM Students LEFT JOIN Applications ON Students.studentID = Applications.studentID
+LEFT JOIN Positions ON Applications.employerID = Positions.employerID;
 SELECT * FROM JobApplications;
 
 -- View showing total number of open position slots available for each employer organization.
@@ -75,11 +81,11 @@ SELECT * FROM EmployerOpenPositions;
 
 
 -- Four should be related to report generation on
-    -- Employer participation
-    -- Student placement rates
-    -- Number of positions posted per semester
-    -- Filled versus unfilled positions
-    -- Work-term completion rates
+-- Employer participation
+-- Student placement rates
+-- Number of positions posted per semester
+-- Filled versus unfilled positions
+-- Work-term completion rates
 
 -- Retrieve an aggregated report grouping employers by their work term status and industry sector to analyze active industry partnerships
 
