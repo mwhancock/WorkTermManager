@@ -35,10 +35,6 @@ WHERE name = "Luke Skywalker"; -- insert name of user
 SELECT * FROM MyDetails;
 
 
--- Four should be related to employer-facing functional requirements
--- (creating/updating organization profile, submitting new position advertisements, reviewing applicants,
--- identifying successful hires, etc.)
-
 -- Retrieve the employer's organization details, including organization name, industry sector, contact person, and contact information
 CREATE VIEW OrgDetails AS
 SELECT e.orgName, e.industrySector, e.contactPerson, e.contactInfo
@@ -68,11 +64,9 @@ JOIN Employers e ON a.employerID = e.employerID;
 SELECT * FROM ReceivedApplications ra
 WHERE ra.orgName = "Canto Bight Casinos";
 
-
--- Retrieve a summary report of past hiring decisions and application statuses associated with the employer's postings to review historical placement success
+-- Retrive the hiring history from an organization showing the students name, when they applied, application status, and interview status
 CREATE VIEW HiringHistory AS
-SELECT e.employerID, e.orgName, s.name AS studentName,
-       a.applicationDate, a.applicationStatus, a.interviewStatus
+SELECT e.employerID, e.orgName, s.name, a.applicationDate, a.applicationStatus, a.interviewStatus
 FROM Applications a
 JOIN Students s ON a.studentID = s.studentID
 JOIN Employers e ON a.employerID = e.employerID
@@ -80,6 +74,7 @@ WHERE a.applicationStatus = 'Accepted';
 
 SELECT * FROM HiringHistory;
 
+-- Retrieve a summary report of past hiring decisions and application statuses associated with the employer's postings to review historical placement success
 CREATE VIEW SummaryReport AS
 SELECT e.orgName, p.jobTitle, p.semesterOffered, s.name, s.program, a.applicationDate, a.applicationStatus, a.interviewStatus, w.completionStatus, w.evaluationStatus
 FROM Employers e
@@ -91,8 +86,7 @@ LEFT JOIN WorkTerms w ON s.studentID = w.studentID AND p.positionID = w.position
 SELECT * FROM SummaryReport sr
 WHERE sr.orgName = "Incom Corporation";
 
--- Four should be related to coordinator-facing functional requirements
--- (approving/rejecting position postings, maintaining records, tracking student work-term requirements and completion, etc.)
+
 CREATE VIEW PositionsDetailed AS
 SELECT p.positionID, p.employerID, p.jobTitle, e.orgName, e.industrySector, e.contactInfo, e.contactPerson, p.semesterOffered, p.location, p.salary, p.numOfOpenings
 FROM Positions p
@@ -134,9 +128,12 @@ GROUP BY e.employerID, e.orgName;
 SELECT * FROM EmployerOpenPositions;
 
 
-
 -- Retrieve the complete directory of coordinator records, including office locations and contact information for administrative advising
+CREATE VIEW CoorRecords AS
+SELECT name, officeLocation, contactInfo
+FROM CoopCoordinators;
 
+SELECT * FROM CoorRecords;
 
 -- Four should be related to report generation on
 -- Employer participation
