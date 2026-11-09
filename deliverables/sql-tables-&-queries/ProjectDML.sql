@@ -24,7 +24,7 @@ JOIN Students s  ON a.studentID = s.studentID
 JOIN Employers e  ON a.employerID = e.employerID
 WHERE s.name = "Luke Skywalker"; -- insert name of user
 
-SELECT * FROM MyStatusView
+SELECT * FROM MyStatusView;
 
 -- Display the student's own academic and co-op details, including their program, year of study, GPA, and current overall work term status (In Progress, Completed, or Required)
 CREATE VIEW MyDetails AS
@@ -62,14 +62,21 @@ WHERE e.orgName = "Canto Bight Casinos";
 SELECT * FROM ReceivedApplications;
 
 -- Retrieve a summary report of past hiring decisions and application statuses associated with the employer's postings to review historical placement success
-CREATE VIEW History AS
-SELECT 
+CREATE VIEW HiringHistory AS
+SELECT e.employerID, e.orgName, s.name AS studentName,
+       a.applicationDate, a.applicationStatus, a.interviewStatus
+FROM Applications a
+JOIN Students s ON a.studentID = s.studentID
+JOIN Employers e ON a.employerID = e.employerID
+WHERE a.applicationStatus = 'Accepted';
+
+SELECT * FROM HiringHistory;
 
 -- Four should be related to coordinator-facing functional requirements
 -- (approving/rejecting position postings, maintaining records, tracking student work-term requirements and completion, etc.)
 CREATE VIEW PosisitionsDetailed AS
 SELECT p.positionID, p.employerID, p.jobTitle, e.orgName, e.industrySector, e.contactInfo, e.contactPerson,
-    p.semesterOffered, p.location, p.salary, p.numOfOpenings
+       p.semesterOffered, p.location, p.salary, p.numOfOpenings
 FROM Positions p JOIN Employers e ON p.employerID = e.employerID;
 
 SELECT * FROM PositionsDetailed;
@@ -107,7 +114,14 @@ SELECT * FROM EmployerOpenPositions;
 -- Work-term completion rates
 
 -- Retrieve an aggregated report grouping employers by their work term status and industry sector to analyze active industry partnerships
+CREATE VIEW EmployerPartnershipSummary AS
+SELECT workTermStatus, industrySector, COUNT(*) AS employerCount
+FROM Employers
+GROUP BY workTermStatus, industrySector;
 
+SELECT industrySector, employerCount
+FROM EmployerPartnershipSummary
+WHERE workTermStatus = 'Current';
 -- Retrieve calculated metrics showing the proportion of students successfully placed in work terms versus those still looking
 
 -- Retrieve an aggregated count of positions offered broken down by each academic semester
