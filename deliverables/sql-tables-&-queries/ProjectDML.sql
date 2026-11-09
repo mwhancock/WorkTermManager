@@ -2,20 +2,37 @@
 -- (viewing positions, searching/filtering positions, tracking application and interview status, etc.)
 
 -- Retrieve a complete list of all currently open job positions, displaying the job title, organization name, location, salary, and number of openings so students can see what is available
+CREATE VIEW OpenPositions AS
+SELECT e.orgName, e.industrySector, p.jobTitle, p.location, p.salary, p.numOfOpenings
+FROM Positions p
+JOIN Employers e ON p.employerID = e.employerID
+WHERE p.positionStatus = "Open";
 
+SELECT * FROM OpenPositions;
 
 -- Filter available positions based on specific criteria such as industry sector, location preference, or a minimum salary threshold
-
+SELECT * FROM OpenPositions
+WHERE industrySector = "Aerospace Engineering" -- filter criteria
+AND location = "Yavin 4 Base" -- filter criteria
+AND salary > 40000; -- filter criteria
 
 -- View a personal dashboard of all submitted applications, showing the application status (Pending, Accepted, Rejected) and the current interview status (Pending, Scheduled, Completed)
-SELECT s.name, e.orgName, a.applicationDate, a.applicationStatus
+CREATE VIEW MyStatusView AS
+SELECT e.orgName, a.applicationDate, a.applicationStatus, a.interviewStatus
 FROM Applications a
 JOIN Students s  ON a.studentID = s.studentID
 JOIN Employers e  ON a.employerID = e.employerID
-WHERE name = "Luke Skywalker"; -- insert name of user
+WHERE s.name = "Luke Skywalker"; -- insert name of user
+
+SELECT * FROM MyStatusView
 
 -- Display the student's own academic and co-op details, including their program, year of study, GPA, and current overall work term status (In Progress, Completed, or Required)
+CREATE VIEW MyDetails AS
+SELECT program, yearOfStudy, gpa, workTermStatus
+FROM Students
+WHERE name = "Luke Skywalker"; -- insert name of user
 
+SELECT * FROM MyDetails;
 
 -- Four should be related to employer-facing functional requirements
 -- (creating/updating organization profile, submitting new position advertisements, reviewing applicants,
@@ -49,11 +66,11 @@ LEFT JOIN positions ON applications.employerID = positions.employerID;
 SELECT * FROM JobApplications;
 
 -- View showing total number of open position slots available for each employer organization.
-CREATE VIEW OpenPositions AS
+CREATE VIEW EmployerOpenPositions AS
 SELECT employers.orgName, COUNT(positions.numOfOpenings) AS totalOpenings
 FROM positions JOIN employers ON positions.employerID = employers.employerID
 GROUP BY employers.employerID, employers.orgName;
-SELECT * FROM OpenPositions;
+SELECT * FROM EmployerOpenPositions;
 -- Retrieve the complete directory of coordinator records, including office locations and contact information for administrative advising
 
 
@@ -71,4 +88,3 @@ SELECT * FROM OpenPositions;
 -- Retrieve an aggregated count of positions offered broken down by each academic semester
 
 -- Retrieve comparative metrics contrasting currently open/unfilled positions against positions marked as filled to measure marketplace demand
-
