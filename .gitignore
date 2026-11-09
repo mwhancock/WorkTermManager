@@ -9,3 +9,5 @@ Thumbs.db
 
 # Scratch output
 *.tmp
+
+.sqlfluff
