@@ -1,4 +1,4 @@
--- Find all students with a GPA above 3.7 that are currently looking for a work term.
+-- Find all students with a GPA above 3.7 that are currently looking for a work term
 SELECT * FROM Students s
 WHERE gpa > 3.7;
 
