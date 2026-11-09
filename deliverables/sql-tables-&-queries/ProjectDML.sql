@@ -21,31 +21,41 @@ WHERE name = "Luke Skywalker"; -- insert name of user
 -- (creating/updating organization profile, submitting new position advertisements, reviewing applicants,
 -- identifying successful hires, etc.)
 
--- Retrieve and update the employer's organization details, including organization name, industry sector, contact person, and contact information
+-- Retrieve the employer's organization details, including organization name, industry sector, contact person, and contact information
 
+-- Retrieve a list of the employer's previously posted positions to view their historical details, active status, and listed requirements
 
--- Insert a new position advertisement into the system with details like job title, semester offered, location, salary, number of openings, and set its status to 'Open'
+-- Retrieve a list of all students who have applied to the employer's specific positions, showing applicant names, academic programs, GPAs, and application dates
 
-
--- View a list of all students who have applied to the employer's specific positions, showing applicant names, academic programs, GPAs, and application dates
-
-
--- Update an application's status from 'Pending' to 'Accepted' or 'Rejected', and update the corresponding position's status to 'Filled' once a hire is made
+-- Retrieve a summary report of past hiring decisions and application statuses associated with the employer's postings to review historical placement success
 
 
 -- Four should be related to coordinator-facing functional requirements
 -- (approving/rejecting position postings, maintaining records, tracking student work-term requirements and completion, etc.)
 
--- Review newly submitted or active positions and update their statuses (e.g., approving them or marking them as 'Cancelled')
+-- View showing all active work terms, displaying the student's name, job title, employer's organization name, start date, and end date.
+CREATE VIEW ActiveWorkterm AS
+SELECT students.name, positions.jobTitle, employers.orgName, workterms.startDate, workterms.endDate
+FROM students JOIN workterms ON students.studentID = workterms.studentID
+JOIN positions ON workterms.positionID = positions.positionID
+JOIN employers ON positions.employerID = employers.employerID;
+SELECT * FROM ActiveWorkterm;
 
+-- View showing every student and the titles of the positions they have applied for, including students who haven't applied anywhere yet.
+CREATE VIEW JobApplications AS
+SELECT students.name, positions.jobTitle
+FROM students LEFT JOIN applications ON students.studentID = applications.studentID
+LEFT JOIN positions ON applications.employerID = positions.employerID;
+SELECT * FROM JobApplications;
 
--- View and update student records, ensuring student work-term requirements and academic statuses are up to date across different programs
+-- View showing total number of open position slots available for each employer organization.
+CREATE VIEW OpenPositions AS
+SELECT employers.orgName, COUNT(positions.numOfOpenings) AS totalOpenings
+FROM positions JOIN employers ON positions.employerID = employers.employerID
+GROUP BY employers.employerID, employers.orgName;
+SELECT * FROM OpenPositions;
+-- Retrieve the complete directory of coordinator records, including office locations and contact information for administrative advising
 
-
--- Track all active and completed work terms, displaying start dates, end dates, completion statuses (Inactive, Active, Complete), and evaluation statuses (Pending, Evaluated)
-
-
--- Manage coordinator records, including office locations and contact information for advising and administrative tracking
 
 -- Four should be related to report generation on
     -- Employer participation
@@ -54,16 +64,11 @@ WHERE name = "Luke Skywalker"; -- insert name of user
     -- Filled versus unfilled positions
     -- Work-term completion rates
 
--- Generate a summary report grouping employers by their work term status (Past, Current, Potential) and industry sector to see active partnerships
+-- Retrieve an aggregated report grouping employers by their work term status and industry sector to analyze active industry partnerships
 
+-- Retrieve calculated metrics showing the proportion of students successfully placed in work terms versus those still looking
 
--- Calculate the ratio or percentage of students who have successfully completed or are active in work terms versus those who are still looking
+-- Retrieve an aggregated count of positions offered broken down by each academic semester
 
+-- Retrieve comparative metrics contrasting currently open/unfilled positions against positions marked as filled to measure marketplace demand
 
--- Aggregate and count the total number of positions posted or offered broken down by each academic semester (e.g., Fall 2026, Summer 2026)
-
-
--- Compare the total count of currently open/unfilled positions against positions marked as filled to measure placement demand
-
-
--- Summarize work-term completion statistics to track how many work terms successfully reached a 'Complete' status and received final evaluations
