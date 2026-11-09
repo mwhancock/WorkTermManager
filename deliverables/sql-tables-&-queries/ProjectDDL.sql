@@ -71,7 +71,7 @@ INSERT INTO Employers (employerID, orgName, industrySector, contactInfo, contact
 (7, 'Republic Credit Bank', 'Financial Services', 'internships@rcb.gal', 'Bail Organa', 'Current'),
 (8, 'Mos Eisley Cantina', 'Food & Beverage', 'manager@cantina.gal', 'Ponda Baba', 'Potential');
 
-INSERT INTO Student (studentID, name, program, yearOfStudy, contactInfo, gpa, workTermStatus) VALUES
+INSERT INTO Students (studentID, name, program, yearOfStudy, contactInfo, gpa, workTermStatus) VALUES
 (101, 'Luke Skywalker', 'Piloting & Astrogation', 3, 'luke@jedi-academy.edu', 3.75, 'In Progress'),
 (102, 'Anakin Skywalker', 'Mechanical Engineering', 1, 'ani@podracing.edu', 4.00, 'Required'),
 (103, 'Rey Skywalker', 'Scavenging & Repair', 4, 'rey@jakku-salvage.edu', 3.90, 'Completed'),

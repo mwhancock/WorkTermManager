@@ -62,7 +62,8 @@ WHERE e.orgName = "Canto Bight Casinos";
 SELECT * FROM ReceivedApplications;
 
 -- Retrieve a summary report of past hiring decisions and application statuses associated with the employer's postings to review historical placement success
-CREATE VIEW 
+CREATE VIEW History AS
+SELECT 
 
 -- Four should be related to coordinator-facing functional requirements
 -- (approving/rejecting position postings, maintaining records, tracking student work-term requirements and completion, etc.)
