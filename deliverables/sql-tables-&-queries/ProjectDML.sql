@@ -42,16 +42,27 @@ SELECT * FROM MyDetails;
 CREATE VIEW OrgDetails AS
 SELECT e.orgName, e.industrySector, e.contactPerson, e.contactInfo
 FROM Employers e;
+
 SELECT * FROM OrgDetails;
 
 -- Retrieve a complete list of all positions posted by the organization, displaying their job titles, offered semesters, and current operational statuses (Open, Filled, or Cancelled) to review their active offerings
 CREATE VIEW OrgPositions AS
 SELECT p.jobTitle, p.semesterOffered, p.positionStatus
 FROM Positions p JOIN Employers e ON p.employerID = e.employerID;
+
+SELECT * FROM OrgPositions;
+
 -- Retrieve a list of all students who have applied to the employer's specific positions, showing applicant names, academic programs, GPAs, and application dates
+CREATE VIEW ReceivedApplications AS
+SELECT s.name, s.program, s.gpa, a.applicationDate, e.orgName
+FROM Students s JOIN Applications a ON s.studentID = a.studentID
+JOIN Employers e ON a.employerID = e.employerID
+WHERE e.orgName = "Canto Bight Casinos";
+
+SELECT * FROM ReceivedApplications;
 
 -- Retrieve a summary report of past hiring decisions and application statuses associated with the employer's postings to review historical placement success
-
+CREATE VIEW 
 
 -- Four should be related to coordinator-facing functional requirements
 -- (approving/rejecting position postings, maintaining records, tracking student work-term requirements and completion, etc.)
