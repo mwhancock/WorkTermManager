@@ -43,6 +43,11 @@ FROM Employers e;
 SELECT * FROM OrgDetails od
 WHERE od.orgName = "Canto Bight Casinos";
 
+-- Update an employer's contact person
+
+UPDATE Employers
+SET contactPerson = "Davo Sculdun"
+WHERE employerID = 7;
 
 -- Retrieve a complete list of all positions posted by the organization, displaying their job titles, offered semesters, and current operational statuses (Open, Filled, or Cancelled) to review their active offerings
 CREATE VIEW OrgPositions AS
@@ -108,6 +113,11 @@ JOIN Employers e ON p.employerID = e.employerID;
 
 SELECT * FROM ActiveWorkterm;
 
+-- Update a students GPA
+
+UPDATE Students
+SET gpa = 4.0
+WHERE studentID = 101;
 
 -- View showing every student and the titles of the positions they have applied for, including students who haven't applied anywhere yet.
 CREATE VIEW JobApplications AS
