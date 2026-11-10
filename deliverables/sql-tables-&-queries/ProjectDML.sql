@@ -47,7 +47,7 @@ WHERE od.orgName = "Canto Bight Casinos";
 -- Retrieve a complete list of all positions posted by the organization, displaying their job titles, offered semesters, and current operational statuses (Open, Filled, or Cancelled) to review their active offerings
 CREATE VIEW OrgPositions AS
 SELECT p.jobTitle, p.semesterOffered, p.positionStatus, e.orgName
-FROM Positions p 
+FROM Positions p
 JOIN Employers e ON p.employerID = e.employerID;
 
 SELECT * FROM OrgPositions op
@@ -57,7 +57,7 @@ WHERE op.orgName = "Sienar Fleet Systems";
 -- Retrieve a list of all students who have applied to the employer's specific positions, showing applicant names, academic programs, GPAs, and application dates
 CREATE VIEW ReceivedApplications AS
 SELECT s.name, s.program, s.gpa, a.applicationDate, e.orgName
-FROM Students s 
+FROM Students s
 JOIN Applications a ON s.studentID = a.studentID
 JOIN Employers e ON a.employerID = e.employerID;
 
@@ -101,7 +101,7 @@ DELETE FROM Positions WHERE positionID = 1; -- rejected Position ID
 -- View showing all active work terms, displaying the student's name, job title, employer's organization name, start date, and end date.
 CREATE VIEW ActiveWorkterm AS
 SELECT s.name, p.jobTitle, e.orgName, w.startDate, w.endDate
-FROM Students s 
+FROM Students s
 JOIN WorkTerms w ON s.studentID = w.studentID
 JOIN Positions p ON w.positionID = p.positionID
 JOIN Employers e ON p.employerID = e.employerID;
@@ -112,7 +112,7 @@ SELECT * FROM ActiveWorkterm;
 -- View showing every student and the titles of the positions they have applied for, including students who haven't applied anywhere yet.
 CREATE VIEW JobApplications AS
 SELECT s.name, p.jobTitle
-FROM Students s 
+FROM Students s
 LEFT JOIN Applications a ON s.studentID = a.studentID
 LEFT JOIN Positions p ON a.employerID = p.employerID;
 
@@ -136,13 +136,6 @@ FROM CoopCoordinators;
 
 SELECT * FROM CoorRecords;
 
--- Four should be related to report generation on
--- Employer participation
--- Student placement rates
--- Number of positions posted per semester
--- Filled versus unfilled positions
--- Work-term completion rates
-
 -- Retrieve an aggregated report grouping employers by their work term status and industry sector to analyze active industry partnerships
 CREATE VIEW EmployerPartnershipSummary AS
 SELECT workTermStatus, industrySector, COUNT(*) AS employerCount
@@ -162,5 +155,20 @@ GROUP BY workTermStatus;
 SELECT * FROM PlacementMetrics;
 
 -- Retrieve an aggregated count of positions offered broken down by each academic semester
+CREATE VIEW PositionsBySemester AS
+SELECT semesterOffered, COUNT(*) AS positionCount
+FROM Positions
+GROUP BY semesterOffered;
+
+SELECT * FROM PositionsBySemester;
 
 -- Retrieve comparative metrics contrasting currently open/unfilled positions against positions marked as filled to measure marketplace demand
+CREATE VIEW PositionDemandSummary AS
+SELECT positionStatus,
+       COUNT(*) AS postingCount,
+       SUM(numOfOpenings) AS advertisedOpenings
+FROM Positions
+WHERE positionStatus IN ('Open', 'Filled')
+GROUP BY positionStatus;
+
+SELECT * FROM PositionDemandSummary;
