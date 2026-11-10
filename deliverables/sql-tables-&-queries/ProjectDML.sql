@@ -1,3 +1,7 @@
+-- CP3520 Databases
+-- Group 5
+-- Mark Hancock, Evan Hayes, Kyle Knee
+
 -- Retrieve a complete list of all currently open job positions, displaying the job title, organization name, location, salary, and number of openings so students can see what is available
 CREATE VIEW OpenPositions AS
 SELECT e.orgName, e.industrySector, p.jobTitle, p.location, p.salary, p.numOfOpenings

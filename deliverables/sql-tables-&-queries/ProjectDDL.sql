@@ -1,3 +1,12 @@
+-- CP3520 Databases
+-- Group 5
+-- Mark Hancock, Evan Hayes, Kyle Knee
+
+-- Database Creation
+CREATE DATABASE StudentWorkTerms;
+
+USE StudentWorkTerms;
+
 -- Table Creation
 CREATE TABLE Students (
     studentID INT PRIMARY KEY,
