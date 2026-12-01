@@ -25,7 +25,7 @@
         </form>
     </main>
 
-    <?php if (($_GET['error'] ?? '') === 'invalid'): ?>
+    <?php if (($_GET['error'] ?? '') === 'invalid') : ?>
         <p>Enter an email that matches one account for the selected role.</p>
     <?php endif; ?>
 
