@@ -24,7 +24,7 @@ CREATE TABLE Employers (
     industrySector VARCHAR(32),
     contactInfo VARCHAR(64),
     contactPerson VARCHAR(32),
-    workTermStatus ENUM('Past', 'Current', 'Potential') NOT NULL
+    employerStatus ENUM('Past', 'Current', 'Potential') NOT NULL
 );
 
 CREATE TABLE CoopCoordinators (
@@ -35,7 +35,7 @@ CREATE TABLE CoopCoordinators (
 );
 
 CREATE TABLE Positions (
-    positionID INT PRIMARY KEY,
+    positionID INT PRIMARY KEY AUTO_INCREMENT,
     employerID INT,
     jobTitle VARCHAR(32),
     semesterOffered VARCHAR(32),
