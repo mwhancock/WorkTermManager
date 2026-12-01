@@ -10,15 +10,20 @@
 </head>
 
 <body>
+    <header>
+        <h1>Student Work Term System</h1>
+    </header>
 
-    <form action="login.php" method="POST">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required>
+    <main>
+        <form action="login.php" method="POST">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
 
-        <button type="submit" name="role" value="Student">Student</button>
-        <button type="submit" name="role" value="Employer">Employer</button>
-        <button type="submit" name="role" value="Coordinator">Coordinator</button>
-    </form>
+            <button type="submit" name="role" value="Student">Student</button>
+            <button type="submit" name="role" value="Employer">Employer</button>
+            <button type="submit" name="role" value="Coordinator">Coordinator</button>
+        </form>
+    </main>
 
     <?php if (($_GET['error'] ?? '') === 'invalid'): ?>
         <p>Enter an email that matches one account for the selected role.</p>
