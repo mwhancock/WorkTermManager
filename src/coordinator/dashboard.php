@@ -25,15 +25,80 @@
         </header>
     <main>
         <section id="overview">
+            <!-- Show active work terms-->
             <h2>Placement Overview</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Employer</th>
+                        <th>Job Title</th>
+                        <th>Semester</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                      <td>Sample</td>
+                      <td>Sample</td>
+                      <td>Sample</td>
+                      <td>Sample</td>
+                      <td>Sample</td>
+                  </tr>
+                </tbody>
+            </table>
         </section>
 
         <section id="postings">
             <h2>Pending Position Postings</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Semester</th>
+                        <th>Location</th>
+                        <th>Salary</th>
+                        <th>Openings</th>
+                    </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                      <td>Sample</td>
+                      <td>Sample</td>
+                      <td>Sample</td>
+                      <td>Sample</td>
+                      <td>Sample</td>
+                      <td><button type="submit" id="approvePosition">Approve</button></td>
+                      <td><button type="submit" id="rejectPosition">Reject</button></td>
+                  </tr>
+                </tbody>
+            </table>
         </section>
 
         <section id="employers">
             <h2>Employer Records</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Semester</th>
+                        <th>Location</th>
+                        <th>Salary</th>
+                        <th>Openings</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                      <td>Sample</td>
+                      <td>Sample</td>
+                      <td>Sample</td>
+                      <td>Sample</td>
+                      <td>Sample</td>
+                      <td>Sample</td>
+                  </tr>
+                </tbody>
+            </table>
         </section>
 
         <section id="students">
