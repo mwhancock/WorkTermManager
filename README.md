@@ -47,3 +47,12 @@ co-op work-term tracking system.
 - The tables are created in dependency order; `Students`, `Employers` and
   `CoopCoordinators` must exist before `Positions`, `Applications` and
   `WorkTerms`.
+
+- Remove workTermStatus from Student - It doesn't really make sense here because students can have 
+  multiple work terms and it is already recorded in WorkTerms
+
+- Change employerID in Applications to positionID - This seems to be a mistake when writing the 
+  orinigal table creation sql. It makes more sense to be positionID
+
+- Add positionStatus to Positions - This is what the coordinator will change. Maybe also add a
+  field for coordinatorID for the coordinator that approved / rejected the position.
