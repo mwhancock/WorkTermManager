@@ -11,3 +11,10 @@ Thumbs.db
 *.tmp
 
 .sqlfluff
+
+# PHP CS Fixer configuration
+/.php-cs-fixer.cache
+/.php-cs-fixer.php
+
+# Local database credentials (loaded by src/includes/db_connect.php)
+src/includes/db_connect.local.php
