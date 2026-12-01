@@ -5,7 +5,7 @@
 <head>
 
 <title>Student Work Terms</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="./css/style.css">
 
 </head>
 
