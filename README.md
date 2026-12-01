@@ -1,3 +1,9 @@
+---
+title: Untitled
+author: mark
+date: 2026-12-01T14:05:47Z
+---
+
 # CP3520 Term Project — Co-op Tracker
 
 Schema, seed data and queries for the CP3520 database term project: a
