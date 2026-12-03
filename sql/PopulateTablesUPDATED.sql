@@ -1,0 +1,60 @@
+INSERT INTO Employers (orgName, industrySector, contactInfo, contactPerson, employerStatus) VALUES
+('Incom Corporation', 'Aerospace Engineering', 'careers@incom.gal', 'Wedge Antilles', 'Current'),
+('Kuat Drive Yards', 'Heavy Manufacturing', 'hr@kdy.gal', 'Admiral Piett', 'Past'),
+('Canto Bight Casinos', 'Hospitality & Gaming', 'jobs@cantobight.gal', 'DJ', 'Potential'),
+('Sienar Fleet Systems', 'Defense Tech', 'recruiting@sienar.gal', 'Grand Moff Tarkin', 'Current'),
+('Corellian Engineering', 'Starship Construction', 'hiring@cec.gal', 'Lando Calrissian', 'Potential'),
+('Jawa Trades Inc.', 'Scrap & Recycling', 'parts@sandcrawler.gal', 'Chief Drazem', 'Past'),
+('Republic Credit Bank', 'Financial Services', 'internships@rcb.gal', 'Bail Organa', 'Current'),
+('Mos Eisley Cantina', 'Food & Beverage', 'manager@cantina.gal', 'Ponda Baba', 'Potential');
+
+INSERT INTO Students (name, program, yearOfStudy, contactInfo, gpa, workTermStatus) VALUES
+('Luke Skywalker', 'Piloting & Astrogation', 3, 'luke@jedi-academy.edu', 3.75, 'In Progress'),
+('Anakin Skywalker', 'Mechanical Engineering', 1, 'ani@podracing.edu', 4.00, 'Required'),
+('Rey Skywalker', 'Scavenging & Repair', 2, 'rey@jakku-salvage.edu', 3.90, 'Completed'),
+('Finn FN-2187', 'Security Management', 2, 'finn@resistance.edu', 2.85, 'In Progress'),
+('Poe Dameron', 'Aeronautical Science', 4, 'poe@blacksqn.edu', 3.40, 'Completed'),
+('Ahsoka Tano', 'Diplomacy & Combat', 3, 'ahsoka@fulcrum.edu', 3.95, 'In Progress'),
+('Obi-Wan Kenobi', 'Philosophy & Ethics', 4, 'obiwan@jedi-council.edu', 3.80, 'Completed'),
+('Padme Amidala', 'Political Science', 4, 'padme@naboo.edu', 4.00, 'Required'),
+('Han Solo', 'Smuggling & Logistics', 3, 'han@falcon.edu', 2.60, 'Required'),
+('Chewbacca', 'Mechanical Engineering', 2, 'chewie@kashyyyk.edu', 3.10, 'In Progress');
+
+INSERT INTO CoopCoordinators (name, officeLocation, contactInfo) VALUES
+('Grand Master Yoda', 'Dagobah Swamp 1', 'yoda@jedi-council.gal'),
+('Mace Windu', 'High Council Chamber', 'windu@jedi-council.gal'),
+('Qui-Gon Jinn', 'Coruscant Hall 4', 'quigon@jedi-council.gal'),
+('Jocasta Nu', 'Jedi Archives Room B', 'jocasta@jedi-council.gal');
+
+INSERT INTO Positions (employerID, jobTitle, semesterOffered, location, salary, numOfOpenings, positionStatus) VALUES
+(1, 'T-65 X-Wing Apprentice Mechanic', 'Fall 2026', 'Yavin 4 Base', 55000.0, 2, 'Open'),
+(1, 'Astromech Interface Intern', 'Summer 2026', 'Remote (R2 Unit)', 52000.0, 1, 'Filled'),
+(2, 'Super Star Destroyer Technician', 'Fall 2026', 'Kuat Shipyards', 65000.0, 1, 'Pending'),
+(3, 'High-Roller Security Analyst', 'Winter 2026', 'Canto Bight', 48000.0, 3, 'Open'),
+(4, 'TIE Fighter Wing Designer', 'Fall 2026', 'Death Star II', 70000.0, 1, 'Cancelled'),
+(5, 'YT-1300 Core Fitter', 'Summer 2026', 'Corellia', 58000.0, 2, 'Filled'),
+(6, 'Droid Scavenger Lead', 'Spring 2026', 'Tatooine Dunes', 40000.0, 4, 'Filled'),
+(7, 'Galactic Credit Risk Analyst', 'Fall 2026', 'Coruscant Central', 62000.0, 2, 'Pending'),
+(8, 'Cantina Band Booking Agent', 'Summer 2026', 'Mos Eisley', 45000.0, 1, 'Open');
+
+INSERT INTO Applications (studentID, positionID, applicationDate, applicationStatus, interviewStatus) VALUES
+(101, 1001, '2026-06-01', 'Accepted', 'Completed'),
+(102, 1003, '2026-06-05', 'Pending', 'Scheduled'),
+(103, 1002, '2025-01-10', 'Accepted', 'Completed'),
+(104, 1004, '2026-06-12', 'Pending', 'Pending'),
+(105, 1006, '2025-05-01', 'Rejected', 'Completed'),
+(106, 1008, '2026-05-20', 'Accepted', 'Completed'),
+(107, 1005, '2025-02-14', 'Accepted', 'Completed'),
+(108, 1008, '2026-06-02', 'Pending', 'Scheduled'),
+(109, 1007, '2026-06-08', 'Rejected', 'Completed'),
+(110, 1006, '2026-06-10', 'Accepted', 'Scheduled'),
+(101, 1006, '2026-06-11', 'Pending', 'Pending'),
+(103, 1004, '2025-06-01', 'Accepted', 'Completed');
+
+INSERT INTO WorkTerms (studentID, positionID, startDate, endDate, completionStatus, evaluationStatus) VALUES
+(101, 1002, '2026-05-01', '2026-08-31', 'Active', 'Pending'),
+(103, 1001, '2025-09-01', '2025-12-31', 'Complete', 'Evaluated'),
+(105, 1006, '2025-05-01', '2025-08-31', 'Complete', 'Evaluated'),
+(106, 1008, '2026-05-15', '2026-09-15', 'Active', 'Pending'),
+(107, 1003, '2025-01-01', '2025-04-30', 'Complete', 'Evaluated'),
+(110, 1006, '2026-05-01', '2026-08-31', 'Active', 'Pending');

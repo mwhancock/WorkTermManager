@@ -1,7 +1,7 @@
 <?php
 $dbHost = "localhost";
 $dbUser = "root";
-$dbPass = "Crisis11wizard!";
+$dbPass = "";
 $dbName = "StudentWorkTerms";
 
 $localConfig = __DIR__ . "/db_connect.local.php";

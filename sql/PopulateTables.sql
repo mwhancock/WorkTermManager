@@ -1,4 +1,4 @@
-INSERT INTO Employers (employerID, orgName, industrySector, contactInfo, contactPerson, workTermStatus) VALUES
+INSERT INTO Employers (employerID, orgName, industrySector, contactInfo, contactPerson, employerStatus) VALUES
 (1, 'Incom Corporation', 'Aerospace Engineering', 'careers@incom.gal', 'Wedge Antilles', 'Current'),
 (2, 'Kuat Drive Yards', 'Heavy Manufacturing', 'hr@kdy.gal', 'Admiral Piett', 'Past'),
 (3, 'Canto Bight Casinos', 'Hospitality & Gaming', 'jobs@cantobight.gal', 'DJ', 'Potential'),
@@ -29,27 +29,27 @@ INSERT INTO CoopCoordinators (coordinatorID, name, officeLocation, contactInfo) 
 INSERT INTO Positions (positionID, employerID, jobTitle, semesterOffered, location, salary, numOfOpenings, positionStatus) VALUES
 (1001, 1, 'T-65 X-Wing Apprentice Mechanic', 'Fall 2026', 'Yavin 4 Base', 55000.0, 2, 'Open'),
 (1002, 1, 'Astromech Interface Intern', 'Summer 2026', 'Remote (R2 Unit)', 52000.0, 1, 'Filled'),
-(1003, 2, 'Super Star Destroyer Technician', 'Fall 2026', 'Kuat Shipyards', 65000.0, 1, 'Open'),
+(1003, 2, 'Super Star Destroyer Technician', 'Fall 2026', 'Kuat Shipyards', 65000.0, 1, 'Pending'),
 (1004, 3, 'High-Roller Security Analyst', 'Winter 2026', 'Canto Bight', 48000.0, 3, 'Open'),
 (1005, 4, 'TIE Fighter Wing Designer', 'Fall 2026', 'Death Star II', 70000.0, 1, 'Cancelled'),
 (1006, 5, 'YT-1300 Core Fitter', 'Summer 2026', 'Corellia', 58000.0, 2, 'Filled'),
 (1007, 6, 'Droid Scavenger Lead', 'Spring 2026', 'Tatooine Dunes', 40000.0, 4, 'Filled'),
-(1008, 7, 'Galactic Credit Risk Analyst', 'Fall 2026', 'Coruscant Central', 62000.0, 2, 'Open'),
+(1008, 7, 'Galactic Credit Risk Analyst', 'Fall 2026', 'Coruscant Central', 62000.0, 2, 'Pending'),
 (1009, 8, 'Cantina Band Booking Agent', 'Summer 2026', 'Mos Eisley', 45000.0, 1, 'Open');
 
-INSERT INTO Applications (applicationID, studentID, employerID, applicationDate, applicationStatus, interviewStatus) VALUES
-(1, 101, 1, '2026-06-01', 'Accepted', 'Completed'),
-(2, 102, 2, '2026-06-05', 'Pending', 'Scheduled'),
-(3, 103, 1, '2025-01-10', 'Accepted', 'Completed'),
-(4, 104, 3, '2026-06-12', 'Pending', 'Pending'),
-(5, 105, 5, '2025-05-01', 'Rejected', 'Completed'),
-(6, 106, 7, '2026-05-20', 'Accepted', 'Completed'),
-(7, 107, 4, '2025-02-14', 'Accepted', 'Completed'),
-(8, 108, 7, '2026-06-02', 'Pending', 'Scheduled'),
-(9, 109, 6, '2026-06-08', 'Rejected', 'Completed'),
-(10, 110, 5, '2026-06-10', 'Accepted', 'Scheduled'),
-(11, 101, 5, '2026-06-11', 'Pending', 'Pending'),
-(12, 103, 3, '2025-06-01', 'Accepted', 'Completed');
+INSERT INTO Applications (applicationID, studentID, positionID, applicationDate, applicationStatus, interviewStatus) VALUES
+(1, 101, 1001, '2026-06-01', 'Accepted', 'Completed'),
+(2, 102, 1003, '2026-06-05', 'Pending', 'Scheduled'),
+(3, 103, 1002, '2025-01-10', 'Accepted', 'Completed'),
+(4, 104, 1004, '2026-06-12', 'Pending', 'Pending'),
+(5, 105, 1006, '2025-05-01', 'Rejected', 'Completed'),
+(6, 106, 1008, '2026-05-20', 'Accepted', 'Completed'),
+(7, 107, 1005, '2025-02-14', 'Accepted', 'Completed'),
+(8, 108, 1008, '2026-06-02', 'Pending', 'Scheduled'),
+(9, 109, 1007, '2026-06-08', 'Rejected', 'Completed'),
+(10, 110, 1006, '2026-06-10', 'Accepted', 'Scheduled'),
+(11, 101, 1006, '2026-06-11', 'Pending', 'Pending'),
+(12, 103, 1004, '2025-06-01', 'Accepted', 'Completed');
 
 INSERT INTO WorkTerms (workTermID, studentID, positionID, startDate, endDate, completionStatus, evaluationStatus) VALUES
 (1, 101, 1002, '2026-05-01', '2026-08-31', 'Active', 'Pending'),
