@@ -54,64 +54,63 @@
 
 ?>
 
-<html>
-     <h3>Applicants</h3>
-     <?php if (isset($_SESSION['application_update_message'])): ?>
-         <p role="status">
-             <?= htmlspecialchars($_SESSION['application_update_message'], ENT_QUOTES, 'UTF-8') ?>
-         </p>
-         <?php unset($_SESSION['application_update_message']); ?>
-     <?php endif; ?>
-        <table>
-            <thead>
-                <tr>
-                    <th>Applicant Name</th>
-                    <th>Student Conact</th>
-                    <th>Job Title</th>
-                    <th>Application date</th>
-                    <th>Application Status</th>
-                    <th>Interview Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php while ($application = $applicants->fetch_assoc()): ?>
-                    <?php
-                    $applicationID = (int) $application['applicationID'];
-                    $formID = 'update-application-' . $applicationID;
-                    ?>
-                    <tr>
-                        <td><?= htmlspecialchars($application['studentName'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= htmlspecialchars($application['contactInfo'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= htmlspecialchars($application['jobTitle'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= htmlspecialchars($application['applicationDate'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-                        <td>
-                            <select name="application_status" form="<?= $formID ?>" aria-label="Application status">
-                                <?php foreach (['Pending', 'Accepted', 'Rejected'] as $status): ?>
-                                    <option value="<?= $status ?>"
-                                        <?= $application['applicationStatus'] === $status ? 'selected' : '' ?>>
-                                        <?= $status ?>
-                                    </option>
-                                <?php endforeach; ?>
-                            </select>
-                        </td>
-                        <td>
-                            <select name="interview_status" form="<?= $formID ?>" aria-label="Interview status">
-                                <?php foreach (['Pending', 'Scheduled', 'Completed'] as $status): ?>
-                                    <option value="<?= $status ?>"
-                                        <?= $application['interviewStatus'] === $status ? 'selected' : '' ?>>
-                                        <?= $status ?>
-                                    </option>
-                                <?php endforeach; ?>
-                            </select>
-                        </td>
-                        <td>
-                            <form id="<?= $formID ?>" method="post" action="dashboard.php?action=view_applicants">
-                                <input type="hidden" name="application_id" value="<?= $applicationID ?>">
-                                <button type="submit">Update</button>
-                            </form>
-                        </td>
-                    </tr>
-                <?php endwhile; ?>
-            </tbody>
-        </table>
-</html>
+
+<h3>Applicants</h3>
+<?php if (isset($_SESSION['application_update_message'])): ?>
+    <p role="status">
+        <?= htmlspecialchars($_SESSION['application_update_message']) ?>
+    </p>
+    <?php unset($_SESSION['application_update_message']); ?>
+<?php endif; ?>
+<table>
+    <thead>
+        <tr>
+            <th>Applicant Name</th>
+            <th>Student Conact</th>
+            <th>Job Title</th>
+            <th>Application date</th>
+            <th>Application Status</th>
+            <th>Interview Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php while ($application = $applicants->fetch_assoc()): ?>
+            <?php
+            $applicationID = (int) $application['applicationID'];
+            $formID = 'update-application-' . $applicationID;
+            ?>
+            <tr>
+                <td><?= htmlspecialchars($application['studentName'] ?? '') ?></td>
+                <td><?= htmlspecialchars($application['contactInfo'] ?? '') ?></td>
+                <td><?= htmlspecialchars($application['jobTitle'] ?? '') ?></td>
+                <td><?= htmlspecialchars($application['applicationDate'] ?? '') ?></td>
+                <td>
+                    <select name="application_status" form="<?= $formID ?>" aria-label="Application status">
+                        <?php foreach (['Pending', 'Accepted', 'Rejected'] as $status): ?>
+                            <option value="<?= $status ?>"
+                                <?= $application['applicationStatus'] === $status ? 'selected' : '' ?>>
+                                <?= $status ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </td>
+                <td>
+                    <select name="interview_status" form="<?= $formID ?>" aria-label="Interview status">
+                        <?php foreach (['Pending', 'Scheduled', 'Completed'] as $status): ?>
+                            <option value="<?= $status ?>"
+                                <?= $application['interviewStatus'] === $status ? 'selected' : '' ?>>
+                                <?= $status ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </td>
+                <td>
+                    <form id="<?= $formID ?>" method="post" action="dashboard.php?action=view_applicants">
+                        <input type="hidden" name="application_id" value="<?= $applicationID ?>">
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+        <?php endwhile; ?>
+    </tbody>
+</table>

@@ -30,27 +30,26 @@ if (!$employer) {
 }
 ?>
 
-<html>
-     <h3>Employer Details</h3>
-     <?php if (isset($_SESSION['org_update_message'])): ?>
-         <p class="success-message" role="status">
-             <?= htmlspecialchars($_SESSION['org_update_message'], ENT_QUOTES, 'UTF-8') ?>
-         </p>
-         <?php unset($_SESSION['org_update_message']); ?>
-     <?php endif; ?>
-        <form id="details" method="post">
-            <label>Organization:
-                <input type="text" name="org_name" value="<?= htmlspecialchars($employer['orgName'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-            </label>
-            <label>Industry:
-                <input type="text" name="industry_sector" value="<?= htmlspecialchars($employer['industrySector'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-            </label>
-            <label>Email
-                <input type="text" name="email" value="<?= htmlspecialchars($employer['contactInfo'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-            </label>
-            <label>Contact Person:
-                <input type="text" name="contact_person" value="<?= htmlspecialchars($employer['contactPerson'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-            </label>
-            <button type="submit">Update details</button>
-        </form>
-</html>
+
+<h3>Employer Details</h3>
+<?php if (isset($_SESSION['org_update_message'])): ?>
+    <p class="success-message" role="status">
+        <?= htmlspecialchars($_SESSION['org_update_message']) ?>
+    </p>
+    <?php unset($_SESSION['org_update_message']); ?>
+<?php endif; ?>
+    <form id="details" method="post">
+        <label>Organization:
+            <input type="text" name="org_name" value="<?= htmlspecialchars($employer['orgName'] ?? '') ?>">
+        </label>
+        <label>Industry:
+            <input type="text" name="industry_sector" value="<?= htmlspecialchars($employer['industrySector'] ?? '') ?>">
+        </label>
+        <label>Email
+            <input type="text" name="email" value="<?= htmlspecialchars($employer['contactInfo'] ?? '') ?>">
+        </label>
+        <label>Contact Person:
+            <input type="text" name="contact_person" value="<?= htmlspecialchars($employer['contactPerson'] ?? '') ?>">
+        </label>
+        <button type="submit">Update details</button>
+    </form>

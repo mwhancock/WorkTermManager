@@ -3,35 +3,117 @@ if (!defined('ALLOWED')) {
     die('Direct access is not permitted');
 }
 
-echo "Welcome, " . htmlspecialchars($_SESSION['name']);
+$employerID = $_SESSION['uid'];
 
- $stmt1 = $mysqli->prepare("SELECT COUNT(*) FROM Positions WHERE employerID = ? AND positionStatus = 'active'");
- $stmt1->execute([$_SESSION['user_id']]);
- $active_jobs = $stmt1->fetchColumn();
+$detailsStmt = $mysqli->prepare("
+    SELECT orgName, industrySector, contactInfo, contactPerson
+    FROM Employers
+    WHERE employerID = ?
+");
+$detailsStmt->execute([$employerID]);
+$employer = $detailsStmt->get_result()->fetch_assoc();
 
- $stmt2 = $dbName->prepare("SELECT COUNT(*)
-     FROM Applications a
-     JOIN Positions p ON a.positionID = p.positionID
-     WHERE p.employerID = ?
-     AND a.applicationStatus = 'pending'");
- $stmt2->execute([$_SESSION['user_id']]);
- $pending_apps = $stmt2->fetchColumn();
+if (!$employer) {
+    echo '<p>Employer details could not be found.</p>';
+    return;
+}
+
+$workTermsStmt = $mysqli->prepare("
+    SELECT p.jobTitle, s.name AS studentName, w.startDate, w.endDate
+    FROM WorkTerms w
+    JOIN Positions p ON w.positionID = p.positionID
+    JOIN Students s ON w.studentID = s.studentID
+    WHERE p.employerID = ?
+      AND w.completionStatus = 'Active'
+    ORDER BY w.startDate DESC
+");
+$workTermsStmt->execute([$employerID]);
+$activeWorkTerms = $workTermsStmt->get_result();
+
+$applicationsStmt = $mysqli->prepare("
+    SELECT s.name AS studentName, p.jobTitle,
+           a.applicationDate, a.interviewStatus
+    FROM Applications a
+    JOIN Positions p ON a.positionID = p.positionID
+    JOIN Students s ON a.studentID = s.studentID
+    WHERE p.employerID = ?
+      AND a.applicationStatus = 'Pending'
+    ORDER BY a.applicationDate DESC
+");
+$applicationsStmt->execute([$employerID]);
+$pendingApplications = $applicationsStmt->get_result();
+
+$escape = static function ($value) {
+    return htmlspecialchars($value ?? '');
+};
 ?>
 
-<h1>Jobs Overview</h1>
+<h3>Organization Details</h3>
 
-<div class="stats-container">
-    <div class="card">
-        <h3>Active Jobs</h3>
-        <p><?php echo $active_jobs; ?></p>
-    </div>
-    <div class="card">
-        <h3>Pending Applicants</h3>
-        <p><?php echo $pending_apps; ?></p>
-    </div>
-</div>
+<dl>
+    <dt>Organization</dt>
+    <dd><?= htmlspecialchars($employer['orgName'] ?? '') ?></dd>
 
-<div class="quick-actions">
-    <a href="dashboard.php?action=post_job" class="button">Post New Job</a>
-    <a href="dashboard.php?action=view_applicants" class="button">Review Applicants</a>
-</div>
+    <dt>Industry</dt>
+    <dd><?= htmlspecialchars($employer['industrySector'] ?? '') ?></dd>
+
+    <dt>Email</dt>
+    <dd><?= htmlspecialchars($employer['contactInfo'] ?? '') ?></dd>
+
+    <dt>Contact Person</dt>
+    <dd><?= htmlspecialchars($employer['contactPerson'] ?? '') ?></dd>
+</dl>
+
+<h3>Active Work Terms</h3>
+
+<?php if ($activeWorkTerms->num_rows === 0): ?>
+    <p>There are no active work terms for your organization.</p>
+<?php else: ?>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Job Title</th>
+                <th scope="col">Student</th>
+                <th scope="col">Start Date</th>
+                <th scope="col">End Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php while ($workTerm = $activeWorkTerms->fetch_assoc()): ?>
+                <tr>
+                    <td><?= htmlspecialchars($workTerm['jobTitle'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($workTerm['studentName'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($workTerm['startDate'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($workTerm['endDate'] ?? '') ?></td>
+                </tr>
+            <?php endwhile; ?>
+        </tbody>
+    </table>
+<?php endif; ?>
+
+<h3>Pending Applications</h3>
+
+<?php if ($pendingApplications->num_rows === 0): ?>
+    <p>There are no pending applications for your organization.</p>
+<?php else: ?>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Applicant</th>
+                <th scope="col">Job Title</th>
+                <th scope="col">Application Date</th>
+                <th scope="col">Interview Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php while ($application = $pendingApplications->fetch_assoc()): ?>
+                <tr>
+                    <td><?= htmlspecialchars($application['studentName'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($application['jobTitle'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($application['applicationDate'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($application['interviewStatus']) ?></td>
+                </tr>
+            <?php endwhile; ?>
+        </tbody>
+    </table>
+<?php endif; ?>
