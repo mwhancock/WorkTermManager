@@ -23,6 +23,7 @@
             <button type="submit" name="role" value="Employer">Employer</button>
             <button type="submit" name="role" value="Coordinator">Coordinator</button>
         </form>
+        <a href="employer/create_employer.php">Need an Employer account?</a>
     </main>
 
     <?php if (($_GET['error'] ?? '') === 'invalid') : ?>

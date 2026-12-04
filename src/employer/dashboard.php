@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
 
 <head>
 
-<title>Student Work Terms - Student</title>
+<title>Student Work Terms - Employer</title>
 <link rel="stylesheet" href="css/style.css">
 
 </head>
