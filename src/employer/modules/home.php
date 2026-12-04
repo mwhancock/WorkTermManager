@@ -19,16 +19,15 @@ if (!$employer) {
 }
 
 $workTermsStmt = $mysqli->prepare("
-    SELECT p.jobTitle, s.name AS studentName, w.startDate, w.endDate
+    SELECT p.jobTitle, s.name AS studentName, w.startDate, w.endDate, w.completionStatus
     FROM WorkTerms w
     JOIN Positions p ON w.positionID = p.positionID
     JOIN Students s ON w.studentID = s.studentID
     WHERE p.employerID = ?
-      AND w.completionStatus = 'Active'
-    ORDER BY w.startDate DESC
+    ORDER BY w.completionStatus, w.startDate DESC
 ");
 $workTermsStmt->execute([$employerID]);
-$activeWorkTerms = $workTermsStmt->get_result();
+$workTerms = $workTermsStmt->get_result();
 
 $applicationsStmt = $mysqli->prepare("
     SELECT s.name AS studentName, p.jobTitle,
@@ -64,10 +63,10 @@ $escape = static function ($value) {
     <dd><?= htmlspecialchars($employer['contactPerson'] ?? '') ?></dd>
 </dl>
 
-<h3>Active Work Terms</h3>
+<h3>All Hires</h3>
 
-<?php if ($activeWorkTerms->num_rows === 0): ?>
-    <p>There are no active work terms for your organization.</p>
+<?php if ($workTerms->num_rows === 0): ?>
+    <p>There are no hires for your organization.</p>
 <?php else: ?>
     <table>
         <thead>
@@ -76,15 +75,17 @@ $escape = static function ($value) {
                 <th scope="col">Student</th>
                 <th scope="col">Start Date</th>
                 <th scope="col">End Date</th>
+                <th scope="col">Completion Status</th>
             </tr>
         </thead>
         <tbody>
-            <?php while ($workTerm = $activeWorkTerms->fetch_assoc()): ?>
+            <?php while ($workTerm = $workTerms->fetch_assoc()): ?>
                 <tr>
                     <td><?= htmlspecialchars($workTerm['jobTitle'] ?? '') ?></td>
                     <td><?= htmlspecialchars($workTerm['studentName'] ?? '') ?></td>
                     <td><?= htmlspecialchars($workTerm['startDate'] ?? '') ?></td>
                     <td><?= htmlspecialchars($workTerm['endDate'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($workTerm['completionStatus']) ?></td>
                 </tr>
             <?php endwhile; ?>
         </tbody>
