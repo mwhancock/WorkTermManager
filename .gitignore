@@ -18,3 +18,4 @@ Thumbs.db
 
 # Local database credentials (loaded by src/includes/db_connect.php)
 src/includes/db_connect.local.php
+src/includes/db_connect.php

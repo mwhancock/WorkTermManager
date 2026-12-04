@@ -7,12 +7,13 @@ $selectedID = (int) ($_POST['employer_id'] ?? $_GET['employer_id'] ?? 0);
 
 // 1. Process the form submission
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && $selectedID > 0) {
-    $stmt2 = $mysqli->prepare("UPDATE Employers SET orgName = ?, industrySector = ?, contactInfo = ?, contactPerson = ? WHERE employerID = ?");
+    $stmt2 = $mysqli->prepare("UPDATE Employers SET orgName = ?, industrySector = ?, contactInfo = ?, contactPerson = ?, employerStatus = ? WHERE employerID = ?");
     $stmt2->execute([
         $_POST['org_name'],
         $_POST['industry_sector'],
         $_POST['email'],
         $_POST['contact_person'],
+        $_POST['employer_status'],
         $selectedID,
     ]);
     $_SESSION['org_update_message'] = 'Employer details updated successfully.';
@@ -28,7 +29,7 @@ $table_data = $stmt1->get_result();
 // 3. Fetch the selected employer if one was clicked
 $employer = null;
 if ($selectedID > 0) {
-    $stmt3 = $mysqli->prepare("SELECT employerID, orgName, industrySector, contactInfo, contactPerson FROM Employers WHERE employerID = ?");
+    $stmt3 = $mysqli->prepare("SELECT employerID, orgName, industrySector, contactInfo, contactPerson, employerStatus FROM Employers WHERE employerID = ?");
     $stmt3->execute([$selectedID]);
     $employer = $stmt3->get_result()->fetch_assoc();
 }
@@ -86,6 +87,16 @@ if ($selectedID > 0) {
         </label>
         <label>Contact Person:
             <input type="text" name="contact_person" value="<?= htmlspecialchars($employer['contactPerson'] ?? '') ?>">
+        </label>
+        <label>Employer Status:
+            <select name="employer_status" aria-label="Employer status">
+                <?php foreach (['Current', 'Potential', 'Past'] as $status): ?>
+                    <option value="<?= $status ?>"
+                        <?= $employer['employerStatus'] === $status ? 'selected' : '' ?>>
+                        <?= $status ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
         </label>
         <button type="submit">Update details</button>
     </form>
