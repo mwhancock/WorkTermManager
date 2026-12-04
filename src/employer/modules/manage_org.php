@@ -1,6 +1,6 @@
 <?php
 
- if (!defined('ALLOWED')) {
+if (!defined('ALLOWED')) {
     die('Direct access is not permitted');
 }
 

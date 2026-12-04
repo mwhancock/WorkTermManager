@@ -6,7 +6,7 @@
 
 // 1. Process the form submission
 if($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $stmt2 = $mysqli->prepare("INSERT INTO Positions (employerID, jobTitle, semesterOffered, location, salary, numOfOpenings, positionStatus) VALUES (?, ?, ?, ?, ?, ?, 'Pending')");
+    $stmt2 = $mysqli->prepare("INSERT INTO Positions (employerID, jobTitle, semesterOffered, location, salary, numOfOpenings, positionStatus) VALUES (?, ?, ?, ?, ?, ?, 'Open')");
     $stmt2->execute([
         $_SESSION['uid'],
         $_POST['job_title'],
