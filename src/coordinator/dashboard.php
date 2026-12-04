@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
 <body>
     <header>
         <h1><?php echo $name; ?> Co-op Dashboard</h1>
-        <form action="dashboard.php" method="post" style="display: inline;">
+        <form action="dashboard.php" method="post">
             <button type="submit" name="logout" value="1">Log out</button>
         </form>
     </header>
