@@ -22,7 +22,9 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
 // 2. ALWAYS fetch the data for the table
 $stmt1 = $mysqli->prepare("SELECT jobTitle, semesterOffered, location, salary, numOfOpenings, positionStatus
     FROM Positions
-    WHERE employerID = ?");
+    WHERE employerID = ?
+    ORDER BY semesterOffered DESC"
+    );
 $stmt1->execute([$_SESSION['uid']]);
 $table_data = $stmt1->get_result();
 ?>
