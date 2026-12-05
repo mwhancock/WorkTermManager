@@ -65,9 +65,9 @@ $escape = static function ($value) {
 
 <h3>All Hires</h3>
 
-<?php if ($workTerms->num_rows === 0): ?>
+<?php if ($workTerms->num_rows === 0) : ?>
     <p>There are no hires for your organization.</p>
-<?php else: ?>
+<?php else : ?>
     <table>
         <thead>
             <tr>
@@ -79,7 +79,7 @@ $escape = static function ($value) {
             </tr>
         </thead>
         <tbody>
-            <?php while ($workTerm = $workTerms->fetch_assoc()): ?>
+            <?php while ($workTerm = $workTerms->fetch_assoc()) : ?>
                 <tr>
                     <td><?= htmlspecialchars($workTerm['jobTitle'] ?? '') ?></td>
                     <td><?= htmlspecialchars($workTerm['studentName'] ?? '') ?></td>
@@ -94,9 +94,9 @@ $escape = static function ($value) {
 
 <h3>Pending Applications</h3>
 
-<?php if ($pendingApplications->num_rows === 0): ?>
+<?php if ($pendingApplications->num_rows === 0) : ?>
     <p>There are no pending applications for your organization.</p>
-<?php else: ?>
+<?php else : ?>
     <table>
         <thead>
             <tr>
@@ -107,7 +107,7 @@ $escape = static function ($value) {
             </tr>
         </thead>
         <tbody>
-            <?php while ($application = $pendingApplications->fetch_assoc()): ?>
+            <?php while ($application = $pendingApplications->fetch_assoc()) : ?>
                 <tr>
                     <td><?= htmlspecialchars($application['studentName'] ?? '') ?></td>
                     <td><?= htmlspecialchars($application['jobTitle'] ?? '') ?></td>

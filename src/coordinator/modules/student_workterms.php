@@ -67,6 +67,6 @@ $table_data = $stmt->get_result();
         } else {
             echo "<tr><td colspan='11'>No student work-term records found.</td></tr>";
         }
-        ?>
+?>
     </tbody>
 </table>

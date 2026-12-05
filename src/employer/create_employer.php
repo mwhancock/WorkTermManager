@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $values['org_name'],
                     $values['industry_sector'],
                     $values['email'],
-                    $values['contact_person']
+                    $values['contact_person'],
                 ]);
 
                 $employerID = $mysqli->insert_id;
@@ -91,9 +91,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </header>
         <hr>
         <main>
-            <?php if ($errors): ?>
+            <?php if ($errors) : ?>
                 <ul role="alert">
-                    <?php foreach ($errors as $error): ?>
+                    <?php foreach ($errors as $error) : ?>
                         <li><?= htmlspecialchars($error) ?></li>
                     <?php endforeach; ?>
                 </ul>

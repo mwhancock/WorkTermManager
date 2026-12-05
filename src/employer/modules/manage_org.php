@@ -11,8 +11,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_POST['industry_sector'],
         $_POST['email'],
         $_POST['contact_person'],
-        $_SESSION['uid']
-        ]);
+        $_SESSION['uid'],
+    ]);
     $_SESSION['org_update_message'] = 'Employer details updated successfully.';
     header("Location: dashboard.php?action=manage_org");
     exit();

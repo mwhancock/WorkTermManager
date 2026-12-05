@@ -53,13 +53,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
     <main>
         <?php
         switch ($action) {
-            case 'home': include 'modules/home.php'; break;
-            case 'manage_org': include 'modules/manage_org.php'; break;
-            case 'post_job': include 'modules/post_job.php'; break;
-            case 'view_applicants': include 'modules/view_applicants.php'; break;
+            case 'home': include 'modules/home.php';
+                break;
+            case 'manage_org': include 'modules/manage_org.php';
+                break;
+            case 'post_job': include 'modules/post_job.php';
+                break;
+            case 'view_applicants': include 'modules/view_applicants.php';
+                break;
             default: include 'modules/home.php';
         }
-        ?>
+?>
         <hr>
     </main>
     </body>

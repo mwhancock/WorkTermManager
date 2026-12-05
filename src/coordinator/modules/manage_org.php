@@ -36,7 +36,7 @@ if ($selectedID > 0) {
 ?>
 
 <h3>Employer Records</h3>
-<?php if (isset($_SESSION['org_update_message'])): ?>
+<?php if (isset($_SESSION['org_update_message'])) : ?>
     <p class="success-message" role="status">
         <?= htmlspecialchars($_SESSION['org_update_message']) ?>
     </p>
@@ -68,11 +68,11 @@ if ($selectedID > 0) {
         } else {
             echo "<tr><td colspan='5'>No employers found.</td></tr>";
         }
-        ?>
+?>
     </tbody>
 </table>
 
-<?php if ($employer): ?>
+<?php if ($employer) : ?>
     <h4>Edit Employer Details</h4>
     <form id="details" method="post" action="dashboard.php?action=employer_records&employer_id=<?= (int) $employer['employerID'] ?>">
         <input type="hidden" name="employer_id" value="<?= (int) $employer['employerID'] ?>">
@@ -90,7 +90,7 @@ if ($selectedID > 0) {
         </label>
         <label>Employer Status:
             <select name="employer_status" aria-label="Employer status">
-                <?php foreach (['Current', 'Potential', 'Past'] as $status): ?>
+                <?php foreach (['Current', 'Potential', 'Past'] as $status) : ?>
                     <option value="<?= $status ?>"
                         <?= $employer['employerStatus'] === $status ? 'selected' : '' ?>>
                         <?= $status ?>

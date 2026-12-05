@@ -42,7 +42,7 @@ $table_data = $stmt1->get_result();
 ?>
 
 <h3>Pending Positions</h3>
-<?php if (isset($_SESSION['position_update_message'])): ?>
+<?php if (isset($_SESSION['position_update_message'])) : ?>
     <p class="success-message" role="status">
         <?= htmlspecialchars($_SESSION['position_update_message']) ?>
     </p>
@@ -84,6 +84,6 @@ $table_data = $stmt1->get_result();
         } else {
             echo "<tr><td colspan='7'>No pending positions found.</td></tr>";
         }
-        ?>
+?>
     </tbody>
 </table>

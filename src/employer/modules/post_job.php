@@ -6,7 +6,8 @@ if (!defined('ALLOWED')) {
 
 // 1. Process the form submission
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $stmt2 = $mysqli->prepare("INSERT INTO Positions (employerID, jobTitle, semesterOffered, location, salary, numOfOpenings, positionStatus)
+    $stmt2 = $mysqli->prepare(
+        "INSERT INTO Positions (employerID, jobTitle, semesterOffered, location, salary, numOfOpenings, positionStatus)
         VALUES (?, ?, ?, ?, ?, ?, 'Pending')"
     );
     $stmt2->execute([
@@ -16,17 +17,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_POST['location'],
         $_POST['salary'],
         $_POST['num_openings'],
-        ]);
+    ]);
     header("Location: dashboard.php?action=post_job");
     exit();
 }
 
 // 2. ALWAYS fetch the data for the table
-$stmt1 = $mysqli->prepare("SELECT jobTitle, semesterOffered, location, salary, numOfOpenings, positionStatus
+$stmt1 = $mysqli->prepare(
+    "SELECT jobTitle, semesterOffered, location, salary, numOfOpenings, positionStatus
     FROM Positions
     WHERE employerID = ?
     ORDER BY semesterOffered DESC"
-    );
+);
 $stmt1->execute([$_SESSION['uid']]);
 $table_data = $stmt1->get_result();
 ?>
@@ -79,12 +81,12 @@ $table_data = $stmt1->get_result();
                     echo "<td>" . htmlspecialchars($row['jobTitle'] ?? '') . "</td>";
                     echo "<td>" . htmlspecialchars($row['semesterOffered'] ?? '') . "</td>";
                     echo "<td>" . htmlspecialchars($row['location'] ?? '') . "</td>";
-                    echo "<td>" . number_format((float)$row['salary'], 2) . "</td>";
+                    echo "<td>" . number_format((float) $row['salary'], 2) . "</td>";
                     echo "<td>" . (int) $row['numOfOpenings'] . "</td>";
                     echo "<td>" . htmlspecialchars($row['positionStatus']) . "</td>";
                     echo "</tr>";
                 }
             }
-            ?>
+?>
     </tbody>
 </table>

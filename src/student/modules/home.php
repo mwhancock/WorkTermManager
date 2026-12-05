@@ -1,4 +1,5 @@
 <?php
+
 if (!defined('ALLOWED')) {
     die('Direct access is not permitted');
 }
@@ -19,6 +20,4 @@ if (!$student) {
 }
 
 $applicationsStatus = $mysqli->prepare("
-SELECT ")
-
-?>
+SELECT ");

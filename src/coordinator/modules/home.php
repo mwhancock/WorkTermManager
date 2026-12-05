@@ -55,6 +55,6 @@ $employer_data = $stmt2->get_result();
                 echo "</tr>";
             }
         }
-        ?>
+?>
     </tbody>
 </table>

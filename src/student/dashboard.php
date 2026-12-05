@@ -52,22 +52,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
     <main>
     <?php
     switch ($action) {
-        case 'home' :
+        case 'home':
             include 'modules/home.php';
             break;
-        case 'student_profile' :
+        case 'student_profile':
             include 'modules/student_profile.php';
             break;
-        case 'view_jobs' :
+        case 'view_jobs':
             include 'modules/view_jobs.php';
             break;
-        case 'view_records' :
+        case 'view_records':
             include 'modules/view_records.php';
             break;
-        default :
+        default:
             include 'modules/home.php';
     }
-    ?>
+?>
         <h3>Available Positions</h3>
         <form id="filters" method="get">
             <label>Search by job title
