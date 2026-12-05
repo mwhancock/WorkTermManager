@@ -5,8 +5,8 @@ if (!defined('ALLOWED')) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $stmt2 = $mysqli->prepare("UPDATE EMPLOYERS SET orgName = ?, industrySector = ?, contactInfo = ?, contactPerson = ? WHERE employerID = ?");
-    $stmt2->execute([
+    $updateStmt = $mysqli->prepare("UPDATE EMPLOYERS SET orgName = ?, industrySector = ?, contactInfo = ?, contactPerson = ? WHERE employerID = ?");
+    $updateStmt->execute([
         $_POST['org_name'],
         $_POST['industry_sector'],
         $_POST['email'],
@@ -18,11 +18,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     exit();
 }
 
-$stmt1 = $mysqli->prepare("SELECT orgName, industrySector, contactInfo, contactPerson
+$employerStmt = $mysqli->prepare("SELECT orgName, industrySector, contactInfo, contactPerson
     FROM Employers
     WHERE employerID = ?");
-$stmt1->execute([$_SESSION['uid']]);
-$employer = $stmt1->get_result()->fetch_assoc();
+$employerStmt->execute([$_SESSION['uid']]);
+$employer = $employerStmt->get_result()->fetch_assoc();
 
 if (!$employer) {
     echo '<p>Employer details could not be found.</p>';
