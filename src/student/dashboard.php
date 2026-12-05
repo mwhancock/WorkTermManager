@@ -1,3 +1,27 @@
+<<?php
+session_start();
+
+require '../includes/db_connect.php';
+
+define('ALLOWED', true);
+
+if (($_SESSION['type'] ?? '') !== 'Student') {
+    header('Location: ../index.php');
+    exit;
+}
+
+$action = $_GET['action'] ?? 'home';
+$name = $_SESSION['name'] ?? '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
+    $_SESSION = [];
+    session_destroy();
+
+    header('Location: ../index.php', true, 303);
+    exit;
+}
+?>
+
 <!DOCTYPE html>
 
 <html>
@@ -16,7 +40,34 @@
         <h2>Welcome <?php echo $name; ?></h2>
     </header>
 
+    <nav>
+        <a href="dashboard.php?action=home">Home</a> |
+        <a href="dashboard.php?action=student_profile">Student Profile</a> |
+        <a href="dashboard.php?action=view_jobs">Job Postings</a> |
+        <a href="dashboard.php?action=view_records">Work Term Records</a>
+    </nav>
+
+    <hr>
+
     <main>
+    <?php
+    switch ($action) {
+        case 'home' :
+            include 'modules/home.php';
+            break;
+        case 'student_profile' :
+            include 'modules/student_profile.php';
+            break;
+        case 'view_jobs' :
+            include 'modules/view_jobs.php';
+            break;
+        case 'view_records' :
+            include 'modules/view_records.php';
+            break;
+        default :
+            include 'modules/home.php';
+    }
+    ?>
         <h3>Available Positions</h3>
         <form id="filters" method="get">
             <label>Search by job title
@@ -24,7 +75,16 @@
             </label>
             <label>Employer
                 <select name="employer"><option value="">All employers</option></select>
-            </label>
+
+
+
+
+
+
+
+
+
+                   </label>
             <label>Location
                 <select name="location"><option value="">All locations</option></select>
             </label>

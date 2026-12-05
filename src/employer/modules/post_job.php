@@ -1,12 +1,14 @@
 <?php
 
- if (!defined('ALLOWED')) {
+if (!defined('ALLOWED')) {
     die('Direct access is not permitted');
 }
 
 // 1. Process the form submission
-if($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $stmt2 = $mysqli->prepare("INSERT INTO Positions (employerID, jobTitle, semesterOffered, location, salary, numOfOpenings, positionStatus) VALUES (?, ?, ?, ?, ?, ?, 'Pending')");
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $stmt2 = $mysqli->prepare("INSERT INTO Positions (employerID, jobTitle, semesterOffered, location, salary, numOfOpenings, positionStatus)
+        VALUES (?, ?, ?, ?, ?, ?, 'Pending')"
+    );
     $stmt2->execute([
         $_SESSION['uid'],
         $_POST['job_title'],

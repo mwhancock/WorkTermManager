@@ -4,7 +4,7 @@ if (!defined('ALLOWED')) {
     die('Direct access is not permitted');
 }
 
-if($_SERVER['REQUEST_METHOD'] == 'POST') {
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $stmt2 = $mysqli->prepare("UPDATE EMPLOYERS SET orgName = ?, industrySector = ?, contactInfo = ?, contactPerson = ? WHERE employerID = ?");
     $stmt2->execute([
         $_POST['org_name'],
@@ -32,7 +32,7 @@ if (!$employer) {
 
 
 <h3>Employer Details</h3>
-<?php if (isset($_SESSION['org_update_message'])): ?>
+<?php if (isset($_SESSION['org_update_message'])) : ?>
     <p class="success-message" role="status">
         <?= htmlspecialchars($_SESSION['org_update_message']) ?>
     </p>
