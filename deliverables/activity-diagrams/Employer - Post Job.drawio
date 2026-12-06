@@ -1,0 +1,122 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="bXR7HSEiYelI4JnfEjH_">
+    <mxGraphModel dx="1414" dy="778" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="750" width="400" x="140" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="750" width="400" x="540" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Employer" vertex="1">
+          <mxGeometry height="30" width="60" x="310" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="System" vertex="1">
+          <mxGeometry height="30" width="140" x="670" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-7" edge="1" parent="1" source="LKfg2Mex7yb-4TKaAwKd-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=-4;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="LKfg2Mex7yb-4TKaAwKd-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-5" parent="1" style="ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=light-dark(#ff0000, #ffffff);" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="325" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-9" edge="1" parent="1" source="LKfg2Mex7yb-4TKaAwKd-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="LKfg2Mex7yb-4TKaAwKd-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Select &#39;Post Job&#39; in Employer Dashboard menu navigation" vertex="1">
+          <mxGeometry height="60" width="120" x="280" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-12" edge="1" parent="1" source="LKfg2Mex7yb-4TKaAwKd-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="LKfg2Mex7yb-4TKaAwKd-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Display post_job.php module on Employer Dashboard" vertex="1">
+          <mxGeometry height="60" width="120" x="680" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-13" edge="1" parent="1" source="LKfg2Mex7yb-4TKaAwKd-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="LKfg2Mex7yb-4TKaAwKd-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Enter job title, semester, location, salary, and number of openings" vertex="1">
+          <mxGeometry height="60" width="120" x="281" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-27" edge="1" parent="1" source="LKfg2Mex7yb-4TKaAwKd-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="LKfg2Mex7yb-4TKaAwKd-15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Click Add Position button" vertex="1">
+          <mxGeometry height="60" width="120" x="281" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-18" edge="1" parent="1" source="LKfg2Mex7yb-4TKaAwKd-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="LKfg2Mex7yb-4TKaAwKd-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-19" connectable="0" parent="LKfg2Mex7yb-4TKaAwKd-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="-0.7586" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-21" edge="1" parent="1" source="LKfg2Mex7yb-4TKaAwKd-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="LKfg2Mex7yb-4TKaAwKd-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-22" connectable="0" parent="LKfg2Mex7yb-4TKaAwKd-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;Yes&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.8146" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-15" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Do all fields have a value?" vertex="1">
+          <mxGeometry height="80" width="130" x="675" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Prompt the employer to fill missing field" vertex="1">
+          <mxGeometry height="60" width="120" x="570" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-24" edge="1" parent="1" source="LKfg2Mex7yb-4TKaAwKd-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.991;entryY=0.583;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="LKfg2Mex7yb-4TKaAwKd-23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Submit form and insert position with positionStatus &#39;Pending&#39; and employerID of the Employer" vertex="1">
+          <mxGeometry height="70" width="140" x="780" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-28" edge="1" parent="1" source="LKfg2Mex7yb-4TKaAwKd-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="LKfg2Mex7yb-4TKaAwKd-26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Redirect back to dashboard post job page with updated position list&amp;nbsp;" vertex="1">
+          <mxGeometry height="60" width="120" x="680" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-35" edge="1" parent="1" source="LKfg2Mex7yb-4TKaAwKd-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="LKfg2Mex7yb-4TKaAwKd-34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-42" connectable="0" parent="LKfg2Mex7yb-4TKaAwKd-35" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="-0.7895" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-26" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Add another position?" vertex="1">
+          <mxGeometry height="80" width="130" x="300" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-34" parent="1" style="ellipse;html=1;shape=endState;fillColor=light-dark(#FFFFFF,#FFFFFF);" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="450" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-40" edge="1" parent="1" source="LKfg2Mex7yb-4TKaAwKd-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="LKfg2Mex7yb-4TKaAwKd-10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="237.5" y="425" />
+              <mxPoint x="237.5" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-36" parent="1" style="shape=line;html=1;strokeWidth=6;strokeColor=light-dark(#ff0000, #ffffff);" value="" vertex="1">
+          <mxGeometry height="10" width="125" x="175" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-37" edge="1" parent="1" source="LKfg2Mex7yb-4TKaAwKd-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.25;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="LKfg2Mex7yb-4TKaAwKd-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-41" connectable="0" parent="LKfg2Mex7yb-4TKaAwKd-37" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="-0.8899" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LKfg2Mex7yb-4TKaAwKd-38" edge="1" parent="1" source="LKfg2Mex7yb-4TKaAwKd-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="LKfg2Mex7yb-4TKaAwKd-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
