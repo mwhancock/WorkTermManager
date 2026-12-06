@@ -117,6 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
 
     header('Location: dashboard.php?action=view_applicants', true, 303);
     exit;
+//Work term date update form submission
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST'
     && ($_GET['action'] ?? '') === 'view_applicants'
     && isset($_POST['workterm_ID'])) {
@@ -180,7 +181,7 @@ $pendingAppStmt->execute([$_SESSION['uid']]);
 $applicants = $pendingAppStmt->get_result();
 
 $activeWorkStmt = $mysqli->prepare("SELECT w.workTermID, s.name AS studentName, s.contactInfo,
-        p.jobTitle, w.startDate, w.endDate, w.completionStatus
+        p.jobTitle, p.semesterOffered, w.startDate, w.endDate, w.completionStatus
         FROM WorkTerms w
         JOIN Students s ON w.studentID = s.studentID
         JOIN Positions p on w.positionID = p.positionID
@@ -199,58 +200,63 @@ $activeHires = $activeWorkStmt->get_result();
     </p>
     <?php unset($_SESSION['application_update_message']); ?>
 <?php endif; ?>
-<table>
-    <thead>
-        <tr>
-            <th>Applicant Name</th>
-            <th>Student Conact</th>
-            <th>Job Title</th>
-            <th>Application date</th>
-            <th>Application Status</th>
-            <th>Interview Status</th>
-        </tr>
-    </thead>
-    <tbody>
-        <?php while ($application = $applicants->fetch_assoc()) : ?>
-            <?php
-            $applicationID = (int) $application['applicationID'];
-            $formID = 'update-application-' . $applicationID;
-            ?>
+<?php if ($applicants->num_rows === 0) : ?>
+    <p>There are no pending applications for your organization</p>
+<?php else : ?>
+    <table>
+        <thead>
             <tr>
-                <td><?= htmlspecialchars($application['studentName'] ?? '') ?></td>
-                <td><?= htmlspecialchars($application['contactInfo'] ?? '') ?></td>
-                <td><?= htmlspecialchars($application['jobTitle'] ?? '') ?></td>
-                <td><?= htmlspecialchars($application['applicationDate'] ?? '') ?></td>
-                <td>
-                    <select name="application_status" form="<?= $formID ?>" aria-label="Application status">
-                        <?php foreach (['Pending', 'Accepted', 'Rejected'] as $status) : ?>
-                            <option value="<?= $status ?>"
-                                <?= $application['applicationStatus'] === $status ? 'selected' : '' ?>>
-                                <?= $status ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-                </td>
-                <td>
-                    <select name="interview_status" form="<?= $formID ?>" aria-label="Interview status">
-                        <?php foreach (['Pending', 'Scheduled', 'Completed'] as $status) : ?>
-                            <option value="<?= $status ?>"
-                                <?= $application['interviewStatus'] === $status ? 'selected' : '' ?>>
-                                <?= $status ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-                </td>
-                <td>
-                    <form id="<?= $formID ?>" method="post" action="dashboard.php?action=view_applicants">
-                        <input type="hidden" name="application_id" value="<?= $applicationID ?>">
-                        <button type="submit">Update</button>
-                    </form>
-                </td>
+                <th>Applicant Name</th>
+                <th>Student Conact</th>
+                <th>Job Title</th>
+                <th>Application date</th>
+                <th>Application Status</th>
+                <th>Interview Status</th>
             </tr>
-        <?php endwhile; ?>
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            <?php while ($application = $applicants->fetch_assoc()) : ?>
+                <?php
+                $applicationID = (int) $application['applicationID'];
+                $formID = 'update-application-' . $applicationID;
+                ?>
+                <tr>
+                    <td><?= htmlspecialchars($application['studentName'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($application['contactInfo'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($application['jobTitle'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($application['applicationDate'] ?? '') ?></td>
+                    <td>
+                        <select name="application_status" form="<?= $formID ?>">
+                            <?php foreach (['Pending', 'Accepted', 'Rejected'] as $status) : ?>
+                                <option value="<?= $status ?>"
+                                    <?= $application['applicationStatus'] === $status ? 'selected' : '' ?>>
+                                    <?= $status ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </td>
+                    <td>
+                        <select name="interview_status" form="<?= $formID ?>">
+                            <?php foreach (['Pending', 'Scheduled', 'Completed'] as $status) : ?>
+                                <option value="<?= $status ?>"
+                                    <?= $application['interviewStatus'] === $status ? 'selected' : '' ?>>
+                                    <?= $status ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </td>
+                    <td>
+                        <form id="<?= $formID ?>" method="post" action="dashboard.php?action=view_applicants">
+                            <input type="hidden" name="application_id" value="<?= $applicationID ?>">
+                            <button type="submit">Update</button>
+                        </form>
+                    </td>
+                </tr>
+            <?php endwhile; ?>
+        </tbody>
+    </table>
+<?php endif; ?>
+
 <hr>
 <h3>Current Hires</h3>
 <?php if (isset($_SESSION['workterm_update_message'])) : ?>
@@ -265,10 +271,11 @@ $activeHires = $activeWorkStmt->get_result();
     <table>
         <thead>
             <tr>
-                <th scope="col">Student</th>
-                <th scope="col">Job Title</th>
-                <th scope="col">Start Date</th>
-                <th scope="col">End Date</th>
+                <th>Student</th>
+                <th>Job Title</th>
+                <th>Semester</th>
+                <th>Start Date</th>
+                <th>End Date</th>
             </tr>
         </thead>
         <tbody>
@@ -280,15 +287,14 @@ $activeHires = $activeWorkStmt->get_result();
                 <tr>
                     <td><?= htmlspecialchars($activeHire['studentName'] ?? '') ?></td>
                     <td><?= htmlspecialchars($activeHire['jobTitle'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($activeHire['semesterOffered'] ?? '') ?></td>
                     <td>
                         <input type="date" name="start_date" form="<?= $formID2 ?>"
-                               value="<?= htmlspecialchars($activeHire['startDate'] ?? '') ?>"
-                               aria-label="Start date" required>
+                               value="<?= htmlspecialchars($activeHire['startDate'] ?? '') ?>" required>
                     </td>
                     <td>
                         <input type="date" name="end_date" form="<?= $formID2 ?>"
-                               value="<?= htmlspecialchars($activeHire['endDate'] ?? '') ?>"
-                               aria-label="End date" required>
+                               value="<?= htmlspecialchars($activeHire['endDate'] ?? '') ?>" required>
                     </td>
                     <td>
                         <form id="<?= $formID2 ?>" method="post" action="dashboard.php?action=view_applicants">
