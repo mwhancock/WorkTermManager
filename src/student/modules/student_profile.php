@@ -59,7 +59,7 @@ if (!$student) {
     <dt>GPA</dt>
     <dd><?= number_format((float) $student['gpa'], 2) ?></dd>
 
-    <dt>Work-Term Status</dt>
+    <dt>Work Term Status</dt>
     <dd><?= htmlspecialchars($student['workTermStatus'] ?? '') ?></dd>
 </dl>
 
