@@ -1,0 +1,50 @@
+header {
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: dodgerblue;
+    color: white;
+    padding :2rem;
+}
+
+header.h1, header.form {
+    margin: 0;
+}
+
+#login {
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1rem;
+}
+
+dt {
+  font-weight: bold;
+  grid-column: 1;
+}
+
+dd {
+  margin: 0;
+  grid-column: 2;
+}
+
+table {
+    max-width: 75%;
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left
+}
+
+#swt_tracking {
+    max-width: 100%;
+}
+
+form > label {
+    display: block;
+    margin-bottom: 0.75rem;
+}

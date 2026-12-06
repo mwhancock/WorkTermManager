@@ -29,14 +29,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
 <head>
 
 <title>Student Work Terms - Employer</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../styles/styles.css">
 
 </head>
 
     <body>
     <header>
         <h1><?php echo $name; ?> Company Dashboard</h1>
-        <form action="dashboard.php" method="post">
+        <form id="logout" action="dashboard.php" method="post">
             <button type="submit" name="logout" value="1">Log out</button>
         </form>
     </header>

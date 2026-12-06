@@ -1,6 +1,7 @@
 <?php
 session_start();
 
+//AI-assisted input validation
 $fields = [
     'org_name'        => 'Organization name',
     'industry_sector' => 'Industry sector',
@@ -31,6 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             require __DIR__ . '/../includes/db_connect.php';
 
+            //Check if the email is available
             $checkStmt = $mysqli->prepare("
                 SELECT employerID
                 FROM Employers
@@ -42,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($checkStmt->get_result()->num_rows > 0) {
                 $errors[] = 'An employer account already uses that email.';
             } else {
+                //Insert new employer
                 $insertStmt = $mysqli->prepare("
                     INSERT INTO Employers (
                         orgName, industrySector, contactInfo, contactPerson, employerStatus
@@ -55,6 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $values['contact_person'],
                 ]);
 
+                //Get the auto-incremented employerID and start employer session
                 $employerID = $mysqli->insert_id;
 
                 session_regenerate_id(true);
@@ -81,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
 
 <title>Student Work Terms - New Employer</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../styles/styles.css">
 
 </head>
 

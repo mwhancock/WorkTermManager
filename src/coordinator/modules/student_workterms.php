@@ -30,7 +30,7 @@ $table_data = $stmt->get_result();
 ?>
 
 <h3>Student Work-Term Tracking</h3>
-<table>
+<table id="swt_tracking">
     <thead>
         <tr>
             <th>Student</th>

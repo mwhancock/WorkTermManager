@@ -5,7 +5,7 @@
 <head>
 
 <title>Student Work Terms</title>
-<link rel="stylesheet" href="./css/styles.css">
+<link rel="stylesheet" href="styles/styles.css">
 
 </head>
 
@@ -15,10 +15,10 @@
     </header>
 
     <main>
-        <form action="login.php" method="POST">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required>
-
+        <form id="login" action="login.php" method="POST">
+            <label for="email">Email
+                <input type="email" id="email" name="email" required>
+            </label>
             <button type="submit" name="role" value="Student">Student</button>
             <button type="submit" name="role" value="Employer">Employer</button>
             <button type="submit" name="role" value="Coordinator">Coordinator</button>

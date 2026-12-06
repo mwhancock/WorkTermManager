@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
 <head>
 
 <title>Student Work Terms - Student</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../styles/styles.css">
 
 </head>
 
@@ -39,17 +39,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
         <form action="dashboard.php" method="post">
             <button type="submit" name="logout" value="1">Log Out</button>
         </form>
-        <hr>
-        <h2>Welcome <?php echo $name; ?></h2>
     </header>
-
+    <h2>Welcome <?php echo $name; ?></h2>
+    <hr>
     <nav>
         <a href="dashboard.php?action=home">Home</a> |
         <a href="dashboard.php?action=student_profile">Student Profile</a> |
         <a href="dashboard.php?action=view_jobs">Job Postings</a> |
         <a href="dashboard.php?action=view_records">Work Term Records</a>
     </nav>
-
     <hr>
 
     <main>
