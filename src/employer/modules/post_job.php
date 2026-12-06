@@ -38,16 +38,16 @@ $table_data = $stmt1->get_result();
 <h4>Add new Position</h4>
 <form id="Positions" method="post">
     <label>Job Title:
-        <input type="text" name="job_title" placeholder="e.g. Junior Technician">
+        <input type="text" name="job_title" placeholder="e.g. Junior Technician" required>
     </label>
     <label>Semester:
-        <input type="text" name="semester_offered" placeholder="e.g. Winter 2027">
+        <input type="text" name="semester_offered" placeholder="e.g. Winter 2027" required>
     </label>
     <label>Location:
-        <input type="text" name="location" placeholder="e.g. St. John's, NL">
+        <input type="text" name="location" placeholder="e.g. St. John's, NL" required>
     </label>
     <label>Salary:
-        <input type="number" step="0.01" name="salary" placeholder="e.g. 20.00 (hourly)">
+        <input type="number" step="0.01" name="salary" placeholder="e.g. 20.00 (hourly)" required>
     </label>
     <label>Number of Openings:
         <select name="num_openings">
