@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'save_
 }
 
 $sql = "
-    SELECT s.studentID, s.name, s.workTermStatus, w.workTermID,
+    SELECT s.studentID, s.name, s.workTermStatus, w.workTermID, p.jobTitle,
         COALESCE(wt_done.completed_count, 0) AS completed_count,
         w.evaluationStatus
     FROM Students s
@@ -91,6 +91,7 @@ $sql = "
         ORDER BY w2.startDate DESC, w2.workTermID DESC
         LIMIT 1
     )
+    LEFT JOIN Positions p ON w.positionID = p.positionID
     LEFT JOIN (
         SELECT studentID, COUNT(*) AS completed_count
         FROM WorkTerms
@@ -117,6 +118,7 @@ $result = $stmt->get_result();
     <thead>
         <tr>
             <th>Student</th>
+            <th>Job Title</th>
             <th>Work-Term Status</th>
             <th>Completed / Required</th>
             <th>Evaluation</th>
@@ -138,6 +140,7 @@ $result = $stmt->get_result();
         ?>
         <tr>
             <td><?= htmlspecialchars($row['name'] ?? '') ?></td>
+            <td><?= htmlspecialchars($row['jobTitle'] ?? '') ?></td>
             <td>
                 <select name="workTermStatus" form="form-<?= $sId ?>">
                     <?php foreach ($allowedWorkTermStatuses as $opt): ?>
