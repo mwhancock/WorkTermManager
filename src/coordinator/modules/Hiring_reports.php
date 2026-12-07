@@ -30,6 +30,7 @@ $semestersStmt = $mysqli->prepare("
 $semestersStmt->execute();
 $semesters = $semestersStmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
+// 1. Application Reports per Student
 $appSql = "
     SELECT a.applicationID, s.name AS studentName, s.program,
         p.jobTitle, p.semesterOffered, e.orgName,
@@ -65,6 +66,7 @@ if ($appTypes !== '') {
 $appStmt->execute();
 $applications = $appStmt->get_result();
 
+// 2. Hiring Reports per Student
 $hireSql = "
     SELECT w.workTermID, e.orgName, e.industrySector, e.contactPerson, e.contactInfo, e.employerStatus,
         p.jobTitle, p.semesterOffered, p.location,
