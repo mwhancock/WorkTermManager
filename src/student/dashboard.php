@@ -46,7 +46,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
         <a href="dashboard.php?action=home">Home</a> |
         <a href="dashboard.php?action=student_profile">Student Profile</a> |
         <a href="dashboard.php?action=view_jobs">Job Postings</a> |
-        <a href="dashboard.php?action=view_records">Work Term Records</a>
     </nav>
     <hr>
 
@@ -61,9 +60,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
                     break;
                 case 'view_jobs':
                     include 'modules/view_jobs.php';
-                    break;
-                case 'view_records':
-                    include 'modules/view_records.php';
                     break;
                 default:
                     include 'modules/home.php';
