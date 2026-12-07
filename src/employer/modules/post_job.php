@@ -4,13 +4,12 @@ if (!defined('ALLOWED')) {
     die('Direct access is not permitted');
 }
 
-// 1. Process the form submission
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $stmt2 = $mysqli->prepare(
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $postJobStmt = $mysqli->prepare(
         "INSERT INTO Positions (employerID, jobTitle, semesterOffered, location, salary, numOfOpenings, positionStatus)
         VALUES (?, ?, ?, ?, ?, ?, 'Pending')"
     );
-    $stmt2->execute([
+    $postJobStmt->execute([
         $_SESSION['uid'],
         $_POST['job_title'],
         $_POST['semester_offered'],
@@ -22,15 +21,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     exit();
 }
 
-// 2. ALWAYS fetch the data for the table
-$stmt1 = $mysqli->prepare(
+$viewListingsStmt = $mysqli->prepare(
     "SELECT jobTitle, semesterOffered, location, salary, numOfOpenings, positionStatus
     FROM Positions
     WHERE employerID = ?
     ORDER BY semesterOffered DESC"
 );
-$stmt1->execute([$_SESSION['uid']]);
-$table_data = $stmt1->get_result();
+$viewListingsStmt->execute([$_SESSION['uid']]);
+$table_data = $viewListingsStmt->get_result();
 ?>
 
 
@@ -74,7 +72,6 @@ $table_data = $stmt1->get_result();
     </thead>
     <tbody>
             <?php
-            // Check if $table_data is valid before calling fetch_assoc
             if ($table_data) {
                 while ($row = $table_data->fetch_assoc()) {
                     echo "<tr>";
