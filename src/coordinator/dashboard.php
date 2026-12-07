@@ -42,6 +42,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
         <a href="dashboard.php?action=pending_posts">Pending Position Postings</a> |
         <a href="dashboard.php?action=employer_records">Employer Records</a> |
         <a href="dashboard.php?action=student_workterms">Student Work Terms</a> |
+        <a href="dashboard.php?action=workterm_evaluation">Evaluate Work Terms</a> |
+        <a href="dashboard.php?action=hiring_reports">Application/Hiring Reports</a> |
+        <a href="dashboard.php?action=coop_reports">Co-op Reports</a> |
 
     </nav>
 
@@ -56,6 +59,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
             case 'employer_records': include 'modules/manage_org.php';
                 break;
             case 'student_workterms': include 'modules/student_workterms.php';
+                break;
+            case 'workterm_evaluation': include 'modules/workterm_evaluation.php';
+                break;
+            case 'hiring_reports': include 'modules/hiring_reports.php';
+                break;
+            case 'coop_reports': include 'modules/coop_reports.php';
                 break;
             default: include 'modules/home.php';
         }

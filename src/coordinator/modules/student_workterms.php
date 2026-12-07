@@ -70,3 +70,7 @@ $table_data = $stmt->get_result();
 ?>
     </tbody>
 </table>
+
+<div class="bottom-action-bar" style="margin-top: 14px;">
+    <a href="dashboard.php?action=workterm_evaluation">Evaluate</a>
+</div>
