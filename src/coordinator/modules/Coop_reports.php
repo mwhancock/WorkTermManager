@@ -32,6 +32,7 @@ $semestersStmt = $mysqli->prepare("
 $semestersStmt->execute();
 $semesters = $semestersStmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
+// 1. Semester Co-op Report per Student
 $semesterSql = "
     SELECT s.studentID, s.name AS studentName, s.program, s.yearOfStudy,
         s.workTermStatus AS currentStudentStatus,

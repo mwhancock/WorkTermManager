@@ -184,7 +184,7 @@ $hiringRecords = $hireStmt->get_result();
     <input type="hidden" name="studentID" value="<?= $selectedStudentID ?>">
     <?php endif; ?>
 
-    <label for="filter_hirers">Hirer (Organization):</label>
+    <label for="filter_hirers">Organization:</label>
     <select id="filter_hirers" name="employerID" style="width: auto; max-width: 260px;">
         <option value="">All Hirers</option>
         <?php foreach ($hirersList as $hirer): ?>
