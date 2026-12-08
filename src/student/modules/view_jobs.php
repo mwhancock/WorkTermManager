@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['position_id'])) {
             FROM Positions
             WHERE positionID = ? AND positionStatus = 'Open'
         ");
-        $positionStmt->execute(["positionID"]);
+        $positionStmt->execute([$positionID]);
         $position = $positionStmt->get_result()->fetch_assoc();
 
         $applicationStmt = $mysqli->prepare("
