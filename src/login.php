@@ -35,7 +35,7 @@ foreach ($lookups as $matchRole => $sql) {
     if ($result->num_rows === 1) {
         $matches[$matchRole] = $result->fetch_assoc();
     } elseif ($result->num_rows > 1) {
-        $matches[$matchRole . '-duplicate'] = true;   // duplicate email, treat as invalid
+        $matches = true;   // duplicate email, treat as invalid
     }
 }
 
@@ -46,7 +46,6 @@ if ($duplicate || count($matches) !== 1) {
 
 $role = array_key_first($matches);
 $user = $matches[$role];
-$user = $result->fetch_assoc();
 
 session_regenerate_id(true);
 $_SESSION['uid'] = $user['uid'];

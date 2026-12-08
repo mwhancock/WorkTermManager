@@ -19,13 +19,13 @@
             <label for="email">Email
                 <input type="email" id="email" name="email" required>
             </label>
-            <button type="submit" name="role" value="Student">Login</button>
+            <button type="submit">Login</button>
         </form>
         <a href="employer/create_employer.php">Need an Employer account?</a>
     </main>
 
     <?php if (($_GET['error'] ?? '') === 'invalid') : ?>
-        <p>Enter an email that matches one account for the selected role.</p>
+        <p>Enter an email that matches an existing account.</p>
     <?php endif; ?>
 
 </body>
