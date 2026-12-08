@@ -35,12 +35,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
 
 <body>
     <header>
-        <h1>Student Dashboard</h1>
+        <h1>Student Dashboard | <?php echo $name; ?></h1>
         <form action="dashboard.php" method="post">
             <button type="submit" name="logout" value="1">Log Out</button>
         </form>
     </header>
-    <h2>Welcome <?php echo $name; ?></h2>
     <hr>
     <nav>
         <a href="dashboard.php?action=home">Home</a>
