@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['position_id'])) {
             FROM Positions
             WHERE positionID = ? AND positionStatus = 'Open'
         ");
-        $positionStmt->execute([$_SESSION["positionID"]]);
+        $positionStmt->execute(["positionID"]);
         $position = $positionStmt->get_result()->fetch_assoc();
 
         $applicationStmt = $mysqli->prepare("
@@ -31,14 +31,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['position_id'])) {
         if (!$position) {
             $_SESSION['application_message'] = 'Position no longer available';
         } elseif ($applications) {
-            $_SESSION['application_messgae'] = 'Already applied to position';
+            $_SESSION['application_messgage'] = 'Already applied to position';
         } else {
             $submitApplicationStmt = $mysqli->prepare("
                 INSERT INTO Applications (studentID, positionID, applicationDate, applicationStatus, interviewStatus)
                 VALUES (?, ?, CURDATE(), 'Pending', 'Pending')
             ");
-            $submitApplicationStmt->execute($_SESSION['uid'], $positionID);
-            $_SESSION['application_message'] = 'Successfully applied to position,';
+            $submitApplicationStmt->execute([$_SESSION['uid'], $positionID]);
+            $_SESSION['application_message'] = 'Successfully applied to position.';
         }
     }
     header("Location: dashboard.php?action=view_jobs");
@@ -129,7 +129,7 @@ $jobs = $jobStmt->get_result();
             <option value="">ALL employers</option>
             <?php while ($row = $employers->fetch_assoc()) : ?>
                 <option value="<?= (int) $row['employerID'] ?>"
-                    <?= $employer === (int) $row['employerID'] ? 'selected' : '' ?>
+                    <?= $employer === (int) $row['employerID'] ? 'selected' : '' ?>>
                     <?= htmlspecialchars($row['orgName'] ?? '') ?>
                 </option>
             <?php endwhile; ?>
@@ -141,7 +141,7 @@ $jobs = $jobStmt->get_result();
             <option value="">ALL locations</option>
             <?php while ($row = $locations->fetch_assoc()) : ?>
                 <option value="<?= htmlspecialchars($row['location'] ?? '') ?>"
-                    <?= $location === $row['location'] ? 'selected' : '' ?>
+                    <?= $location === $row['location'] ? 'selected' : '' ?>>
                     <?= htmlspecialchars($row['location'] ?? '') ?>
                 </option>
             <?php endwhile; ?>
@@ -153,7 +153,7 @@ $jobs = $jobStmt->get_result();
             <option value="">ALL semesters</option>
             <?php while ($row = $semesters->fetch_assoc()) : ?>
                 <option value="<?= htmlspecialchars($row['semesterOffered'] ?? '') ?>"
-                    <?= $semester === $row['semesterOffered'] ? 'selected' : '' ?>
+                    <?= $semester === $row['semesterOffered'] ? 'selected' : '' ?>>
                     <?= htmlspecialchars($row['semesterOffered'] ?? '') ?>
                 </option>
             <?php endwhile; ?>
