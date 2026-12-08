@@ -129,7 +129,7 @@ $jobs = $jobStmt->get_result();
             <option value="">ALL employers</option>
             <?php while ($row = $employers->fetch_assoc()) : ?>
                 <option value="<?= (int) $row['employerID'] ?>"
-                    <?= $employer === (int) $row['employerID'] ? 'selected' : '' ?>>
+                    <?= $employer === (int) $row['employerID'] ? 'selected' : '' ?>
                     <?= htmlspecialchars($row['orgName'] ?? '') ?>
                 </option>
             <?php endwhile; ?>
@@ -141,7 +141,7 @@ $jobs = $jobStmt->get_result();
             <option value="">ALL locations</option>
             <?php while ($row = $locations->fetch_assoc()) : ?>
                 <option value="<?= htmlspecialchars($row['location'] ?? '') ?>"
-                    <?= $location === $row['location'] ? 'selection' : '' ?>>
+                    <?= $location === $row['location'] ? 'selected' : '' ?>
                     <?= htmlspecialchars($row['location'] ?? '') ?>
                 </option>
             <?php endwhile; ?>
@@ -153,7 +153,7 @@ $jobs = $jobStmt->get_result();
             <option value="">ALL semesters</option>
             <?php while ($row = $semesters->fetch_assoc()) : ?>
                 <option value="<?= htmlspecialchars($row['semesterOffered'] ?? '') ?>"
-                    <?= $semester === $row['semesterOffered'] ? 'selected' : '' ?>>
+                    <?= $semester === $row['semesterOffered'] ? 'selected' : '' ?>
                     <?= htmlspecialchars($row['semesterOffered'] ?? '') ?>
                 </option>
             <?php endwhile; ?>
@@ -196,7 +196,7 @@ $jobs = $jobStmt->get_result();
                         <?php else : ?>
                             <form method="post" action="dashboard.php?action=view_jobs">
                                 <input type="hidden" name="position_id" value="<?= (int) $job['positionID'] ?>">
-                                <button type="submit"><Apply</button>
+                                <button type="submit">Apply</button>
                             </form>
                         <?php endif; ?>
                     </td>
