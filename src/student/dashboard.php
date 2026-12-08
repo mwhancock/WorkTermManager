@@ -43,9 +43,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
     <h2>Welcome <?php echo $name; ?></h2>
     <hr>
     <nav>
-        <a href="dashboard.php?action=home">Home</a> |
-        <a href="dashboard.php?action=student_profile">Student Profile</a> |
-        <a href="dashboard.php?action=view_jobs">Job Postings</a> |
+        <a href="dashboard.php?action=home">Home</a>
+        <a href="dashboard.php?action=student_profile">Student Profile</a>
+        <a href="dashboard.php?action=view_jobs">Job Postings</a>
     </nav>
     <hr>
 

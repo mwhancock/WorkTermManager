@@ -38,13 +38,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
     <hr>
 
 <nav>
-        <a href="dashboard.php?action=home">Home</a> |
-        <a href="dashboard.php?action=pending_posts">Pending Position Postings</a> |
-        <a href="dashboard.php?action=employer_records">Employer Records</a> |
-        <a href="dashboard.php?action=student_workterms">Student Work Terms</a> |
-        <a href="dashboard.php?action=workterm_evaluation">Evaluate Work Terms</a> |
-        <a href="dashboard.php?action=hiring_reports">Application/Hiring Reports</a> |
-        <a href="dashboard.php?action=coop_reports">Co-op Reports</a> |
+        <a href="dashboard.php?action=home">Home</a>
+        <a href="dashboard.php?action=pending_posts">Pending Position Postings</a>
+        <a href="dashboard.php?action=employer_records">Employer Records</a>
+        <a href="dashboard.php?action=student_workterms">Student Work Terms</a>
+        <a href="dashboard.php?action=workterm_evaluation">Evaluate Work Terms</a>
+        <a href="dashboard.php?action=hiring_reports">Application/Hiring Reports</a>
+        <a href="dashboard.php?action=coop_reports">Co-op Reports</a>
 
     </nav>
 
