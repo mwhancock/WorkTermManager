@@ -1,3 +1,5 @@
+USE StudentWorkTerms;
+
 INSERT INTO Employers (orgName, industrySector, contactInfo, contactPerson, employerStatus) VALUES
 ('Incom Corporation', 'Aerospace Engineering', 'careers@incom.gal', 'Wedge Antilles', 'Current'),
 ('Kuat Drive Yards', 'Heavy Manufacturing', 'hr@kdy.gal', 'Admiral Piett', 'Past'),
@@ -37,24 +39,29 @@ INSERT INTO Positions (employerID, jobTitle, semesterOffered, location, salary, 
 (7, 'Galactic Credit Risk Analyst', 'Fall 2026', 'Coruscant Central', 62000.0, 2, 'Pending'),
 (8, 'Cantina Band Booking Agent', 'Summer 2026', 'Mos Eisley', 45000.0, 1, 'Open');
 
-INSERT INTO Applications (studentID, positionID, applicationDate, applicationStatus, interviewStatus) VALUES
+INSERT INTO Applications(studentID, positionID, applicationDate, applicationStatus, interviewStatus) VALUES
 (101, 1001, '2026-06-01', 'Accepted', 'Completed'),
-(102, 1003, '2026-06-05', 'Pending', 'Scheduled'),
-(103, 1002, '2025-01-10', 'Accepted', 'Completed'),
-(104, 1004, '2026-06-12', 'Pending', 'Pending'),
-(105, 1006, '2025-05-01', 'Rejected', 'Completed'),
-(106, 1008, '2026-05-20', 'Accepted', 'Completed'),
-(107, 1005, '2025-02-14', 'Accepted', 'Completed'),
-(108, 1008, '2026-06-02', 'Pending', 'Scheduled'),
-(109, 1007, '2026-06-08', 'Rejected', 'Completed'),
-(110, 1006, '2026-06-10', 'Accepted', 'Scheduled'),
-(101, 1006, '2026-06-11', 'Pending', 'Pending'),
-(103, 1004, '2025-06-01', 'Accepted', 'Completed');
+(102, 1001, '2026-08-20', 'Pending', 'Scheduled'),
+(103, 1002, '2026-02-10', 'Accepted', 'Completed'),
+(103, 1004, '2025-11-12', 'Accepted', 'Completed'),
+(107, 1005, '2026-03-12', 'Rejected', 'Completed'),
+(105, 1006, '2026-04-01', 'Rejected', 'Completed'),
+(101, 1006, '2026-04-13', 'Accepted', 'Completed'),
+(110, 1006, '2026-04-16', 'Accepted', 'Completed'),
+(105, 1007, '2026-02-09', 'Accepted', 'Completed'),
+(106, 1007, '2026-02-10', 'Accepted', 'Completed'),
+(107, 1007, '2026-02-11', 'Accepted', 'Completed'),
+(110, 1007, '2026-02-12', 'Accepted', 'Completed'),
+(109, 1007, '2026-02-13', 'Rejected', 'Completed'),
+(108, 1009, '2026-04-20', 'Pending', 'Scheduled');
 
-INSERT INTO WorkTerms (studentID, positionID, startDate, endDate, completionStatus, evaluationStatus) VALUES
-(101, 1002, '2026-05-01', '2026-08-31', 'Active', 'Pending'),
-(103, 1001, '2025-09-01', '2025-12-31', 'Complete', 'Evaluated'),
-(105, 1006, '2025-05-01', '2025-08-31', 'Complete', 'Evaluated'),
-(106, 1008, '2026-05-15', '2026-09-15', 'Active', 'Pending'),
-(107, 1003, '2025-01-01', '2025-04-30', 'Complete', 'Evaluated'),
-(110, 1006, '2026-05-01', '2026-08-31', 'Active', 'Pending');
+INSERT INTO WorkTerms(studentID, positionID, startDate, endDate, completionStatus, evaluationStatus) VALUES
+(101, 1001, '2026-09-08', '2026-12-18', 'Active',   'Pending'),
+(103, 1002, '2026-05-04', '2026-08-28', 'Complete', 'Evaluated'),
+(103, 1004, '2026-01-05', '2026-04-24', 'Complete', 'Evaluated'),
+(101, 1006, '2026-05-04', '2026-08-28', 'Complete', 'Evaluated'),
+(110, 1006, '2026-05-04', '2026-08-28', 'Complete', 'Pending'),
+(105, 1007, '2026-03-02', '2026-04-24', 'Complete', 'Evaluated'),
+(106, 1007, '2026-03-02', '2026-04-24', 'Complete', 'Evaluated'),
+(107, 1007, '2026-03-02', '2026-04-24', 'Complete', 'Evaluated'),
+(110, 1007, '2026-03-02', '2026-04-24', 'Complete', 'Evaluated');
