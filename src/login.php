@@ -9,47 +9,43 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $emailInput = $_POST['email'] ?? '';
 $email = is_string($emailInput) ? trim($emailInput) : '';
-$role = $_POST['role'] ?? '';
 
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)
-    || !in_array($role, ['Student', 'Employer', 'Coordinator'], true)) {
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     header('Location: index.php?error=invalid');
     exit;
-}
-
-switch ($role) {
-    case 'Student':
-        $sql = 'SELECT studentID AS uid, name
-                FROM Students
-                WHERE contactInfo = ?';
-        break;
-
-    case 'Employer':
-        $sql = 'SELECT employerID AS uid, orgName AS name
-                FROM Employers
-                WHERE contactInfo = ?';
-        break;
-
-    case 'Coordinator':
-        $sql = 'SELECT coordinatorID AS uid, name
-                FROM CoopCoordinators
-                WHERE contactInfo = ?';
-        break;
 }
 
 require __DIR__ . '/includes/db_connect.php';
 
-$stmt = $mysqli->prepare($sql);
-$stmt->bind_param('s', $email);
-$stmt->execute();
+//LOGIN LOGIC MADE WITHT THE ASSISTANCE OF GEN AI
+$lookups = [
+    'Student'     => 'SELECT studentID AS uid, name FROM Students WHERE contactInfo = ?',
+    'Employer'    => 'SELECT employerID AS uid, orgName AS name FROM Employers WHERE contactInfo = ?',
+    'Coordinator' => 'SELECT coordinatorID AS uid, name FROM CoopCoordinators WHERE contactInfo = ?',
+];
 
-$result = $stmt->get_result();
+$matches = [];
+$duplicate = false;
 
-if ($result->num_rows !== 1) {
+foreach ($lookups as $matchRole => $sql) {
+    $stmt = $mysqli->prepare($sql);
+    $stmt->execute([$email]);
+    $result = $stmt->get_result();
+
+    if ($result->num_rows === 1) {
+        $matches[$matchRole] = $result->fetch_assoc();
+    } elseif ($result->num_rows > 1) {
+        $matches[$matchRole . '-duplicate'] = true;   // duplicate email, treat as invalid
+    }
+}
+
+if ($duplicate || count($matches) !== 1) {
     header('Location: index.php?error=invalid');
     exit;
 }
 
+$role = array_key_first($matches);
+$user = $matches[$role];
 $user = $result->fetch_assoc();
 
 session_regenerate_id(true);

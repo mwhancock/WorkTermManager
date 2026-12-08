@@ -19,9 +19,7 @@
             <label for="email">Email
                 <input type="email" id="email" name="email" required>
             </label>
-            <button type="submit" name="role" value="Student">Student</button>
-            <button type="submit" name="role" value="Employer">Employer</button>
-            <button type="submit" name="role" value="Coordinator">Coordinator</button>
+            <button type="submit" name="role" value="Student">Login</button>
         </form>
         <a href="employer/create_employer.php">Need an Employer account?</a>
     </main>
