@@ -78,15 +78,48 @@ form label {
     margin: 0 1rem 0.5rem 0;
 }
 
-input,
-select,
 button {
-    padding: 0.3rem, 0.5rem;
+    padding: 0.4rem, 0.9rem;
     font: inherit;
+    color: #fff;
+    background: #2b5fa5;
+    border: 1px solid #2b5fa5;
+    border-radius: 4px;
+    cursor: pointer;
 }
 
-button {
-    cursor: pointer;
+button:hover {
+    background: #234d85;
+    border-color: #234d85;
+}
+
+button:focus-visible {
+    outline: 2px solid #8fb4e8;
+    outline-offset: 2px;
+}
+
+input, select {
+    padding: 0.35rem, 0.5rem;
+    font: inherit;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+button[name="logout"] {
+    color: #1a4a8a;
+    background: #fff;
+    border-color: #bbb;
+    font-weight: 600;
+}
+
+button[name="logout"]:hover {
+    background: #e6effa;
+    border-color: #e6effa;
+}
+
+td button {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.9rem;
 }
 
 dl dd {
